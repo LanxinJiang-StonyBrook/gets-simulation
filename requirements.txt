@@ -1,0 +1,12 @@
+# Python packages for GETS_simulation_v1.ipynb (tested with Python 3.13)
+web3==8.0.0
+eth-account==0.14.0
+eth-abi==6.0.0
+py-solc-x==2.0.5
+numpy>=2.0
+pandas>=2.2
+openpyxl>=3.1
+pillow>=10
+websockets>=13
+nbformat>=5.10
+# Not on PyPI: Foundry (anvil, forge), installed with  curl -L https://foundry.paradigm.xyz | bash && foundryup
