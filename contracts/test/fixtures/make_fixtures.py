@@ -1,6 +1,6 @@
 """Build the Foundry test fixtures from the notebook's chain export.
 
-    python test/fixtures/make_fixtures.py [path/to/explorer_data.json]
+    python test/fixtures/make_fixtures.py [path/to/GETS_ledger_data.json]
 
 Writes (never overwrites without --force):
   test/fixtures/merkle_vectors.json  commitments and proofs computed with the notebook's leaf/node/commitment
@@ -20,7 +20,7 @@ from eth_abi import encode
 from eth_utils import keccak
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_DATA = HERE.parents[2] / "output" / "explorer_data.json"
+DEFAULT_DATA = HERE.parents[2] / "output" / "GETS_ledger_data.json"
 ABI_PATH = HERE.parents[1] / "out" / "GETSLedger.sol" / "GETSLedger.json"
 
 

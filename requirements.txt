@@ -1,4 +1,4 @@
-# Python packages for GETS_simulation_v1.ipynb (tested with Python 3.13)
+# Python packages for GETS_simulation.ipynb (tested with Python 3.13)
 web3==8.0.0
 eth-account==0.14.0
 eth-abi==6.0.0

@@ -1,5 +1,5 @@
 .DS_Store
-contracts_v11/lib/
-contracts_v11/out/
-contracts_v11/cache/
+contracts/lib/
+contracts/out/
+contracts/cache/
 *.xlsm

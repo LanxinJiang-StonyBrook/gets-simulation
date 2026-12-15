@@ -521,7 +521,7 @@ header.mast h1 { font-size: 22px; font-weight: 400; margin-top: 4px; }
 <script>
 const GETS = /*__GETS_DATA__*/null;
 (function () {
-  if (!GETS) { document.getElementById("main").innerHTML = "<p>No ledger data embedded. Run GETS_simulation_v2.ipynb to build this page.</p>"; return; }
+  if (!GETS) { document.getElementById("main").innerHTML = "<p>No ledger data embedded. Run GETS_simulation.ipynb to build this page.</p>"; return; }
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

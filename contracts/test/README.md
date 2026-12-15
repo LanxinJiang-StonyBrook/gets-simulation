@@ -5,7 +5,7 @@ optimizer runs 200, EVM shanghai).
 
 ## Running
 
-From the `contracts/` folder (forge-std is included in `lib/`, so no network access is needed):
+From the `contracts/` folder (first install forge-std: `forge install foundry-rs/forge-std --no-git`):
 
 ```bash
 forge test                                     # everything (about 30 seconds)
@@ -24,7 +24,7 @@ Expected result: 143 tests passed, 0 failed.
 | `Regressions.t.sol` | Properties earlier versions of the contract did not meet, found in review. |
 | `NotebookVectors.t.sol` | Commitments and proofs computed by the notebook's own Python functions equal the contract's. |
 | `ChainReplay.t.sol` | Replays every transaction of the notebook's run and checks each outcome, the final state of every record and the missing-period flags. |
-| `fixtures/make_fixtures.py` | Rebuilds the two JSON fixtures from `../output/explorer_data.json` (run `forge build` first; add `--force` to replace existing fixtures). |
+| `fixtures/make_fixtures.py` | Rebuilds the two JSON fixtures from `../output/GETS_ledger_data.json` (run `forge build` first; add `--force` to replace existing fixtures). |
 
 Note for editing: with via_ir, `block.timestamp` and `block.chainid` may be cached across `vm.warp` and
 `vm.chainId`, so the tests read `vm.getBlockTimestamp()` and `vm.getChainId()` instead.

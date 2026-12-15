@@ -5,7 +5,7 @@ import {Test, Vm} from "forge-std/Test.sol";
 import {GETSLedger} from "gets/GETSLedger.sol";
 
 /// @notice Replays the notebook's whole run against the contract compiled here.
-///         test/fixtures/chain_replay.json (written by make_fixtures.py from output/explorer_data.json) holds
+///         test/fixtures/chain_replay.json (written by make_fixtures.py from output/GETS_ledger_data.json) holds
 ///         every transaction after the deployment: block time, sender and calldata, with the outcome the
 ///         notebook observed. The contract is deployed at the notebook's address on the notebook's chain id,
 ///         so the device signatures in the calldata are checked exactly as they were on Anvil.
