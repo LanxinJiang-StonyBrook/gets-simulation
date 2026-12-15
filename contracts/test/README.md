@@ -21,7 +21,7 @@ Expected result: 143 tests passed, 0 failed.
 | `GETSFixture.sol` | Shared set-up: the notebook's companies, flow rules and devices (same keys and addresses), plus signing, Merkle and event helpers. |
 | `GETSLedger.t.sol` | One contract per rule: every rejection reason and the order of the checks, range and timeliness, matching (ratio, exact tolerance, all arrival orders), counterparty binding, closing incomplete groups, resolutions, rule snapshots, the registry, deactivation, Merkle commitments, signatures and replay protection. |
 | `Schedules.t.sol` | Upload schedules and missing periods (`setSchedule`, `closePeriod`, `resolveMissing`), and auditor flags (`auditFlag`). |
-| `Regressions.t.sol` | Properties earlier versions of the contract did not meet, found in review. |
+| `Regressions.t.sol` | Regression tests for edge cases. |
 | `NotebookVectors.t.sol` | Commitments and proofs computed by the notebook's own Python functions equal the contract's. |
 | `ChainReplay.t.sol` | Replays every transaction of the notebook's run and checks each outcome, the final state of every record and the missing-period flags. |
 | `fixtures/make_fixtures.py` | Rebuilds the two JSON fixtures from `../output/GETS_ledger_data.json` (run `forge build` first; add `--force` to replace existing fixtures). |

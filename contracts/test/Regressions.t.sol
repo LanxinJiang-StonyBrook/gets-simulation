@@ -3,7 +3,7 @@ pragma solidity 0.8.24;
 
 import {GETSFixture} from "./GETSFixture.sol";
 
-/// @notice Properties that earlier versions of the contract did not meet, found in review and fixed.
+/// @notice Regression tests for edge cases.
 ///         Each test asserts the property, so it guards against a regression.
 contract RegressionTest is GETSFixture {
     /// The same BOL number from two mills must not collide at the buyer's scale: the duplicate key includes

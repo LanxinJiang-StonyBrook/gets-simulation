@@ -12,7 +12,7 @@ pragma solidity 0.8.24;
 //   GETSLedger.t.sol       one contract per rule: rejections and their order, range and lag, matching,
 //                          counterparty binding, completeness (match groups and upload schedules), auditor
 //                          flags, resolutions, rule snapshot, registry, deactivation, commitments, signatures
-//   Regressions.t.sol      properties earlier versions of the contract did not meet (found in review)
+//   Regressions.t.sol      regression tests for edge cases
 //   NotebookVectors.t.sol  commitments and proofs computed by the notebook's own Python functions
 //   ChainReplay.t.sol      the notebook's whole run replayed, outcome by outcome
 //   fixtures/make_fixtures.py  rebuilds the two JSON fixtures from output/explorer_data.json

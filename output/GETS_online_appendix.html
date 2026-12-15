@@ -989,18 +989,7 @@ const GETS = {"meta":{"chainId":31337,"contract":"0x5FbDB2315678afecb367f032d93F
     $("#tab-t2").onclick = e => { const td = e.target.closest("td.cell"); if (td) selectCell(td.dataset.cell, null, false); };
     $("#tab-t2").onkeydown = e => { const td = e.target.closest("td.cell"); if (td && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); selectCell(td.dataset.cell, null, false); } };
     drawFactors();
-    drawCompare();
     selectCell(CELL, null, false);
-  }
-  function drawCompare() { return;
-    const H = GETS.headline, isShare = f => /share/i.test(f);
-    const hv = (f, v) => v == null ? "–" : isShare(f) ? pct(v, 1) : fmt(v, 1);
-    $("#tab-headline").innerHTML = `<thead><tr><th>Panel A. Figures the manuscript reports</th><th class="num">Published</th><th class="num">GREET 2025, from the ledger</th><th>Note</th></tr></thead><tbody>` +
-      H.map(h => `<tr><td>${esc(h.Figure)}</td><td class="num">${hv(h.Figure, h.Published)}</td><td class="num">${hv(h.Figure, h["GREET 2025 from the ledger"])}</td><td>${esc(h.Note)}</td></tr>`).join("") + "</tbody>";
-    $("#tab-cmp").innerHTML = `<thead><tr><th>Panel B. Table 2, cell by cell</th><th class="num">Published (mass sum)</th><th class="num">Published in CO₂e</th><th class="num">GREET 2025 (CO₂e)</th><th class="num">Change</th><th>Why</th></tr></thead><tbody>` +
-      GETS.compare.map(r => `<tr class="${r.cell === "total" ? "sum" : ""}"><td>${esc(CELL_NAME[r.cell])}</td><td class="num">${fmt(r.pub_mass_total, 1)}</td><td class="num">${fmt(r.pub_CO2e, 1)}</td><td class="num">${fmt(r.greet_CO2e, 1)}</td><td class="num">${r.change_CO2e == null ? "–" : (r.change_CO2e > 0 ? "+" : "") + fmt(r.change_CO2e, 1)}</td><td>${esc(r.why)}</td></tr>`).join("") + "</tbody>";
-    const gc = GETS.greetCheck, worst = Math.max(...gc.map(x => Math.abs(x.rel_diff)));
-    $("#cmp-notes").innerHTML = `<p>Published figures are those of Table 2 and Appendix B; nothing in the manuscript is changed here. The GREET figures use the same inputs read from the ledger, except the plant's energy (Table OA2, †). Before any ledger data are used, the factors are recombined with GREET's own electric vehicle and reproduce GREET2's vehicle-cycle totals (Vehi_Sum, EV with conventional materials: components, assembly, batteries, fluids) for every gas; the largest relative difference is ${worst.toExponential(1)}.</p>`;
   }
   function selectCell(c, inp, scroll) {
     CELL = c; INPK = inp; SHOWALL = false;
