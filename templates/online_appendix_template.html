@@ -76,7 +76,7 @@ table.bk tr.sel td { background: var(--shade2); }
 table.bk td .sub { display: block; color: var(--muted); font-size: 12.5px; }
 table.bk td.mono, table.bk td .mono { white-space: nowrap; }
 #tab-matchrules td.mono { white-space: normal; }
-#tab-summary, #tab-coverage, #tab-outcomes { max-width: 760px; }
+#tab-summary, #tab-coverage, #tab-outcomes { max-width: 760px; } #tab-recsum, #tab-txsum { max-width: 620px; }
 #tab-apportion td:first-child, #tab-cross td:first-child { white-space: nowrap; }
 .st { font-variant: small-caps; letter-spacing: .03em; font-size: 13px; white-space: nowrap; }
 .st.bad { color: var(--bad); } .st.warn { color: var(--warn); } .st.ok { color: var(--ok); } .st.res { color: var(--res); }
@@ -96,7 +96,7 @@ table.t2 tr.total td.cell { text-decoration: underline; text-decoration-color: v
 table.t2 td.cell:hover, table.t2 td.cell:focus { background: var(--shade); outline: none; }
 table.t2 td.cell.on { background: var(--shade2); font-weight: 700; }
 table.t2 thead th { text-align: center; }
-table.t2 thead th:first-child { text-align: left; }
+table.t2 thead th:first-child { text-align: left; } table.t2 thead th.num { text-align: right; } table.t2 tr.stage td { font-weight: 600; border-top: .5px solid var(--hair); } table.t2 tr.sub td:first-child { padding-left: 22px; } table.t2 tr.memo td { font-style: italic; color: var(--muted); } table.t2 tr.stage td.cell, table.t2 tr.memo td.cell { text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 3px; }
 
 /* trace */
 .trace { border-top: 1.6px solid var(--rule); margin-top: 18px; padding-top: 6px; }
@@ -277,6 +277,30 @@ nav.toc a span { display: block; margin: 0 0 2px; font-size: 13px; }
 /* ---- masthead: larger "Online Appendix" ---- */
 .kicker { font-size: 24px; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
 header.mast h1 { font-size: 22px; font-weight: 400; margin-top: 4px; }
+
+/* ---- left index of tables and figures ---- */
+.wrap { max-width: 1420px; display: grid; grid-template-columns: 228px minmax(0, 1fr); column-gap: 34px; }
+.wrap > nav.toc { grid-column: 1 / -1; }
+.wrap > main { grid-column: 2; grid-row: 2; min-width: 0; }
+aside.xidx { grid-column: 1; grid-row: 2; position: sticky; top: var(--navh, 72px); align-self: start; max-height: calc(100vh - var(--navh, 72px)); overflow: auto; padding: 14px 6px 24px 0; font: 14px/1.3 var(--serif); }
+aside.xidx details { margin: 0 0 14px; }
+aside.xidx summary { font-weight: 700; font-size: 15px; cursor: pointer; padding: 0 0 4px; margin: 0 0 4px; border-bottom: 1px solid var(--ink); }
+aside.xidx ol { list-style: none; margin: 0; padding: 0; }
+aside.xidx li { margin: 0; }
+aside.xidx a { display: grid; grid-template-columns: 46px 1fr; padding: 3px 4px 3px 6px; color: var(--muted); border-left: 2px solid transparent; }
+aside.xidx a span { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+aside.xidx a:hover { background: var(--shade); color: var(--ink); text-decoration: none; }
+aside.xidx a.here { color: var(--ink); border-left-color: var(--hair); }
+aside.xidx a.on { background: var(--shade2); color: var(--ink); border-left-color: var(--ink); }
+html.fig aside.xidx { display: none; }
+html.fig .wrap { display: block; }
+@media (max-width: 900px) {
+  .wrap { display: block; }
+  aside.xidx { position: static; max-height: none; padding: 10px 0 0; }
+  aside.xidx details:not([open]) { margin-bottom: 6px; }
+  aside.xidx ol { columns: 2; column-gap: 16px; }
+}
+@media print { aside.xidx { display: none; } .wrap { display: block; } }
 </style>
 </head>
 <body>
@@ -289,28 +313,48 @@ header.mast h1 { font-size: 22px; font-weight: 400; margin-top: 4px; }
     <details open id="toc-d"><summary>Contents</summary>
       <ol>
         <li><a href="#s1"><span>OA.1</span>Overview</a></li>
-        <li><a href="#s2"><span>OA.2</span>The life-cycle inventory</a></li>
+        <li><a href="#s2"><span>OA.2</span>Life-cycle inventory</a></li>
         <li><a href="#s3"><span>OA.3</span>Data capture</a></li>
         <li><a href="#s4"><span>OA.4</span>Contract verification</a></li>
         <li><a href="#s5"><span>OA.5</span>The ledger</a></li>
-        <li><a href="#s6"><span>OA.6</span>Table 2 from the ledger</a></li>
-        <li><a href="#s7"><span>OA.7</span>Report validation</a></li>
-        <li><a href="#s8"><span>OA.8</span>Controls and limitations</a></li>
-        <li id="toc-s9" hidden><a href="#s9"><span>OA.9</span>Public testnet</a></li>
+        <li><a href="#s6"><span>OA.6</span>Life-cycle emissions</a></li>
+        <li id="toc-s9" hidden><a href="#s9"><span>OA.7</span>Public testnet</a></li>
       </ol>
     </details>
   </nav>
+  <aside class="xidx" aria-label="Tables and figures">
+    <details open><summary>Tables</summary>
+      <ol>
+        <li><a href="#tab-inventory-x" data-x="tab-inventory-x"><span>OA1</span>Life-cycle inventory</a></li>
+        <li><a href="#tab-devices-x" data-x="tab-devices-x"><span>OA2</span>Registered devices</a></li>
+        <li><a href="#tab-rules-x" data-x="tab-rules-x"><span>OA3</span>Contract rules</a></li>
+        <li><a href="#tab-matchrules-x" data-x="tab-matchrules-x"><span>OA4</span>Matching rules by flow</a></li>
+        <li><a href="#tab-outcomes-x" data-x="tab-outcomes-x"><span>OA5</span>Upload outcomes</a></li>
+        <li><a href="#tab-events-x" data-x="tab-events-x"><span>OA6</span>Seeded problems</a></li>
+        <li><a href="#tab-flagged-x" data-x="tab-flagged-x"><span>OA7</span>Flags, rejections, missing uploads</a></li>
+        <li><a href="#tab-ledger-x" data-x="tab-ledger-x"><span>OA8</span>Records and transactions</a></li>
+        <li><a href="#tab-t2-x" data-x="tab-t2-x"><span>OA9</span>Life-cycle GHG emissions</a></li>
+        <li><a href="#tab-factors-x" data-x="tab-factors-x"><span>OA10</span>Emission factors</a></li>
+        <li hidden><a href="#tab-sep-x" data-x="tab-sep-x"><span>OA11</span>Sepolia transactions</a></li>
+      </ol>
+    </details>
+    <details open><summary>Figures</summary>
+      <ol>
+        <li><a href="#fig-flow" data-x="fig-flow"><span>OA1</span>Measurement to report</a></li>
+      </ol>
+    </details>
+  </aside>
   <main id="main">
 
 <section id="s1">
   <h2><span class="no">OA.1</span>Overview</h2>
   <p class="lede" id="s1-lede"></p>
   <p id="s1-p2"></p>
-  <p id="s1-roles"><b>Who does what.</b> Sixteen companies in the value chain (EVC, its suppliers, two utilities, the carrier, the dealer, the charging network and the recycler) own the registered devices; each device signs what it reports and the company's gateway submits it. The assurance provider (the "auditor" in the tables and controls) supplies no activity data: it reviews the records the contract flags, runs balances on the committed readings (for example module to pack), and closes each flag by appending an accepted value and the hash of its evidence. An administrator account deploys the contract, registers the companies and devices, and sets the tolerances and upload schedules. Anyone may close an incomplete group or a missing period after its deadline; every other check is made by the contract.</p>
+  <p id="s1-roles">Sixteen companies in the value chain (EVC, its suppliers, two utilities, the carrier, the dealer, the charging network and the recycler) own the registered devices. Each device signs what it reports, and the company's gateway submits it. The assurance provider (the Auditor role in the contract) supplies no activity data. It reviews the records the contract flags and runs balance checks on the readings recorded on the ledger, such as the module-to-pack balance, which compares the weight of finished battery packs with the supplier modules inside them. To close a flag, it adds an accepted value and a hash of the supporting evidence, that is, a digital fingerprint of documents such as a re-weigh ticket or calibration certificate. The documents stay off the ledger, but anyone later given them can confirm from the hash that they are the ones relied on and have not been altered. An administrator account deploys the contract, registers the companies and devices, and sets the tolerances and upload schedules. Anyone may close an incomplete matching group after its closing lag, or a missing period after its deadline. The contract makes every other check.</p>
   <div class="exhibit" id="fig-flow">
-    <p class="cap"><b>Figure OA1.</b>From measurement to the life-cycle report, and back.</p>
+    <p class="cap"><b>Figure OA1.</b>From measurement to the life-cycle report.</p>
     <figure id="flow"></figure>
-    <div class="notes"><p>Accepted records become the GREET inputs, and every figure in Table 2 can be followed back to the records, transactions and raw readings behind it (Section OA.6).</p></div>
+    <div class="notes"><p>Accepted records become the GREET inputs. We can follow every figure in Table OA9 back to the records, transactions and raw readings behind it (Section OA.6).</p></div>
   </div>
   <h3 id="basis">Basis of the calculation</h3>
   <p>The inventory is GREET2&rsquo;s electric vehicle with conventional materials (GREET 2025 Rev1). Emission factors are GREET 2025&rsquo;s, applied to the quantities read back from the ledger, with no adjustment to any target. Delivery fuel, hub electricity and extraction electricity are company assumptions, and the daily distance in the 2023 data is a simulation parameter. GREET itself is not run on the ledger data.</p>
@@ -319,17 +363,12 @@ header.mast h1 { font-size: 22px; font-weight: 400; margin-top: 4px; }
 </section>
 
 <section id="s2">
-  <h2><span class="no">OA.2</span>The life-cycle inventory: Appendix B on the ledger</h2>
+  <h2><span class="no">OA.2</span>Life-cycle inventory</h2>
   <p id="s2-lede"></p>
   <div class="exhibit" id="tab-inventory-x">
-    <p class="cap"><b>Table OA1.</b>Appendix B inputs per vehicle and their on-chain sources.</p>
+    <p class="cap"><b>Table OA1.</b>Life-cycle inventory per vehicle and its on-chain sources.</p>
     <div class="tblwrap"><table class="bk" id="tab-inventory"></table></div>
     <div class="notes" id="inv-notes"></div>
-  </div>
-  <div class="exhibit" id="tab-coverage-x">
-    <p class="cap"><b>Table OA2.</b>Life-cycle emissions by the kind of evidence behind their inputs.</p>
-    <div class="tblwrap"><table class="bk" id="tab-coverage"></table></div>
-    <div class="notes" id="cov-notes"></div>
   </div>
 </section>
 
@@ -337,15 +376,9 @@ header.mast h1 { font-size: 22px; font-weight: 400; margin-top: 4px; }
   <h2><span class="no">OA.3</span>Data capture: devices, units and frequencies</h2>
   <p id="s3-lede"></p>
   <div class="exhibit" id="tab-devices-x">
-    <p class="cap"><b>Table OA3.</b>Registered devices, by company.</p>
+    <p class="cap"><b>Table OA2.</b>Registered devices, by company.</p>
     <div class="tblwrap"><table class="bk" id="tab-devices"></table></div>
-    <div class="notes"><p>Ranges are per upload, in the canonical unit to which the contract converts the native value (grams, watt-hours, millilitres, metres, vehicles, Wh per kg or g CO&#8322;e per kg). The deadline is the time after a period ends within which the upload must arrive; later uploads are accepted and flagged late.</p></div>
-  </div>
-  <div class="exhibit" id="fig-day">
-    <p class="cap"><b>Figure OA2.</b>One manufacturing day: the utility's 15-minute readings and EVC's hourly sub-meter readings.</p>
-    <div class="controls"><label>Day <input type="date" id="day-pick" min="2023-01-01" max="2023-12-31" value="2023-06-07"></label>
-      <button class="link" data-day="2023-03-15">15 March (meter fault)</button><button class="link" data-day="2023-09-12">12 September (meter swap)</button><button class="link" data-day="2023-07-04">4 July (shutdown)</button></div>
-    <div id="day-chart"></div>
+    <div class="notes"><p>Ranges are per upload, in the canonical unit to which the contract converts the native value (grams, watt-hours, millilitres, metres, vehicles, Wh per kg or g CO&#8322;e per kg). The deadline is the time after a period ends within which the upload must arrive; later uploads are accepted and flagged late. The EPD and PCF rows are suppliers' annual declarations, not meters. Suppliers of parts declare a product carbon footprint, which scales the part's factor; suppliers of materials declare electricity per kilogram only as a check, because GREET already has their factors.</p></div>
   </div>
   <div class="exhibit" id="fig-use">
     <div class="notes" id="use-notes"></div>
@@ -356,28 +389,29 @@ header.mast h1 { font-size: 22px; font-weight: 400; margin-top: 4px; }
   <h2><span class="no">OA.4</span>Contract verification</h2>
   <p id="s4-lede"></p>
   <div class="exhibit" id="tab-rules-x">
-    <p class="cap"><b>Table OA4.</b>Rules the GETSLedger contract applies to every upload.</p>
+    <p class="cap"><b>Table OA3.</b>Rules the GETSLedger contract applies to every upload.</p>
     <div class="tblwrap"><table class="bk" id="tab-rules"></table></div>
   </div>
   <div class="exhibit" id="tab-matchrules-x">
-    <p class="cap"><b>Table OA5.</b>Cross-party matching rules by flow.</p>
+    <p class="cap"><b>Table OA4.</b>Cross-party matching rules by flow.</p>
     <div class="tblwrap"><table class="bk" id="tab-matchrules"></table></div>
+    <div class="notes"><p>The supplier-side and buyer-side records of one shipment or period form a matching group, which is compared once both sides have reported (four sub-meter records on the buyer side for electricity). The closing lag runs from the end of the latest period in the group; a group still short of records after it can be closed incomplete.</p></div>
   </div>
   <div class="exhibit" id="tab-outcomes-x">
-    <p class="cap"><b>Table OA6.</b>What the contract did with the year's uploads.</p>
+    <p class="cap"><b>Table OA5.</b>Contract outcomes for the year's uploads.</p>
     <div class="tblwrap"><table class="bk" id="tab-outcomes"></table></div>
-    <div class="notes"><p>A rejected upload produces no record, only an event on the chain. Uploads that are warned or flagged are kept; the assurance provider closes each one by appending an accepted value and the hash of its evidence (Tables OA7 and OA8 list them).</p></div>
+    <div class="notes"><p>The Rule column gives the rule in Table OA3 behind each outcome. Sum adds the rejected rows and the flagged rows. Flagged items are uploads (rules 2 and 3), groups (rule 4 and incomplete groups under rule 5) and periods (missing uploads). A rejected upload produces no record, only an event on the chain. Flagged uploads are kept; the assurance provider closes each one by appending an accepted value and the hash of its evidence. Beyond these checks, the assurance provider flagged 22 records from its own analytics and resolved all 48 flagged records and the 3 missing periods (Tables OA7 and OA8). Because a group flag marks every record in the group, the 7 mismatched and 2 incomplete groups cover 22 records, one of them also out of range; with the other 4 flagged uploads and the 22 audit flags, they make up the 48. Table OA7 lists each case: flagged records and their resolutions in Panel A, rejected uploads in Panel B and missing periods in Panel C. Table OA6 gives the record or transaction behind each seeded problem. Any record or transaction can be opened in Section OA.5.</p></div>
   </div>
   <div class="exhibit" id="tab-events-x">
-    <p class="cap"><b>Table OA7.</b>Seeded problems, in date order, and the control that caught each.</p>
+    <p class="cap"><b>Table OA6.</b>Seeded problems, in date order, and the control that caught each.</p>
     <div class="tblwrap"><table class="bk" id="tab-events"></table></div>
-    <div class="notes"><p>Select a row to open the record or transaction that shows it. The first date is when the activity happened; where a second date is given, the record or transaction reached the chain that day.</p></div>
+    <div class="notes"><p>Select a row to open the record or transaction that shows it. The first date is when the activity happened; where a second date is given, the record or transaction reached the chain that day. A mismatch or incomplete flag attaches to the whole matching group: when two parties' readings of the same shipment, day, week or month disagree, or one side's records are missing, the contract flags every record in the group. The table shows the record that was wrong, and the interactive appendix shows the whole group.</p></div>
   </div>
   <div class="exhibit" id="tab-flagged-x">
-    <p class="cap"><b>Table OA8.</b>Flagged records, rejected submissions and missing uploads.</p>
-    <p class="cap"><b>Panel A.</b>Flagged records and the auditor's resolutions.</p>
+    <p class="cap"><b>Table OA7.</b>Flagged records, rejected submissions and missing uploads.</p>
+    <p class="cap"><b>Panel A.</b>Flagged records and the assurance provider's resolutions.</p>
     <div class="tblwrap"><table class="bk" id="tab-flagged"></table></div>
-    <div class="notes"><p>A resolution appends an accepted value and the hash of the evidence the auditor relied on; the original record is never edited. Consecutive auditor flags with the same note are shown as one row.</p></div>
+    <div class="notes"><p>A resolution appends an accepted value and the hash of the evidence the assurance provider relied on; the original record is never edited. Consecutive flags by the assurance provider with the same note are shown as one row.</p></div>
   </div>
   <div class="exhibit" id="tab-rejections-x">
     <p class="cap"><b>Panel B.</b>Rejected submissions. Nothing is stored; each attempt remains on-chain as a transaction and event.</p>
@@ -393,12 +427,18 @@ header.mast h1 { font-size: 22px; font-weight: 400; margin-top: 4px; }
   <h2><span class="no">OA.5</span>The ledger</h2>
   <p id="s5-lede"></p>
   <div class="exhibit" id="tab-ledger-x">
-    <p class="cap"><b>Table OA9.</b>All transactions, in block order.</p>
+    <p class="cap"><b>Table OA8.</b>Records and transactions on the local chain.</p>
+    <p class="cap"><b>Panel A.</b>Records.</p>
+    <div class="tblwrap"><table class="bk" id="tab-recsum"></table></div>
+    <p class="cap"><b>Panel B.</b>Transactions.</p>
+    <div class="tblwrap"><table class="bk" id="tab-txsum"></table></div>
+    <div class="notes" id="txsum-notes"></div>
+    <p class="cap"><b>Panel C.</b>All transactions, in block order.</p>
     <div class="controls">
       <input type="search" id="f-q" placeholder="Hash, reference or device" aria-label="Search transactions">
       <select id="f-fn" aria-label="Function"><option value="">All functions</option><option>submit</option><option>resolve</option><option>auditFlag</option><option>closeMatch</option><option>closePeriod</option><option>resolveMissing</option><option value="admin">registry and set-up</option></select>
       <select id="f-dev" aria-label="Device"><option value="">All devices</option></select>
-      <select id="f-out" aria-label="Outcome"><option value="">All outcomes</option><option value="rejected">Rejected</option><option value="warn">Range or late warning</option><option value="mismatch">Mismatch</option><option value="incomplete">Closed incomplete</option><option value="missing">Missing period</option><option value="audit">Auditor flag</option><option value="resolved">Resolution</option></select>
+      <select id="f-out" aria-label="Outcome"><option value="">All outcomes</option><option value="rejected">Rejected</option><option value="warn">Range or late warning</option><option value="mismatch">Mismatch</option><option value="incomplete">Closed incomplete</option><option value="missing">Missing period</option><option value="audit">Assurance provider's flag</option><option value="resolved">Resolution</option></select>
       <select id="f-month" aria-label="Month"><option value="">All months</option></select>
     </div>
     <div class="tblwrap"><table class="bk" id="tab-ledger"></table></div>
@@ -407,96 +447,28 @@ header.mast h1 { font-size: 22px; font-weight: 400; margin-top: 4px; }
 </section>
 
 <section id="s6">
-  <h2><span class="no">OA.6</span>Table 2 from the ledger</h2>
+  <h2><span class="no">OA.6</span>Life-cycle emissions</h2>
   <p id="s6-lede"></p>
   <div class="exhibit" id="tab-t2-x">
-    <p class="cap"><b>Table OA10.</b>Life-cycle GHG emissions of an electric vehicle (Table 2), recomputed from the ledger.</p>
+    <p class="cap"><b>Table OA9.</b>Life-cycle GHG emissions per vehicle.</p>
+    <p class="muted" style="font-style:italic;margin:0 0 8px">Select a bold stage total or the life-cycle total to see, below the table, the inputs it rests on and the records that carry each input. From any record, open its transaction and raw readings, which can be checked against the commitment stored on-chain.</p>
     <div class="tblwrap"><table class="bk t2" id="tab-t2"></table></div>
     <div class="notes" id="t2-notes"></div>
+    <div class="notes" id="scope-notes"></div>
     <div class="trace" id="trace"></div>
   </div>
-  <div class="exhibit" id="tab-scope-x">
-    <p class="cap"><b>Table OA10a.</b>Scope of the emissions in the manufacturing column of Table 2, kg CO₂e per vehicle.</p>
-    <div class="tblwrap"><table class="bk" id="tab-scope"></table></div>
-    <div class="notes" id="scope-notes"></div>
-  </div>
   <div class="exhibit" id="tab-factors-x">
-    <p class="cap"><b>Table OA11.</b>Emission factors: one per input and Table 2 cell.</p>
+    <p class="cap"><b>Table OA10.</b>Emission factors by input and life-cycle stage.</p>
     <div class="tblwrap"><table class="bk" id="tab-factors"></table></div>
     <div class="notes" id="factor-notes"></div>
   </div>
-  <div class="exhibit" id="tab-decl-x">
-    <p class="cap"><b>Table OA12.</b>Supplier declarations on the ledger.</p>
-    <div class="tblwrap"><table class="bk" id="tab-decl"></table></div>
-    <div class="notes"><p>Panel A: cradle-to-gate electricity per kilogram from each supplier's environmental product declaration, multiplied by the kilograms EVC received from it, gives &ldquo;Extraction Use of Electricity&rdquo;. GREET's material factors already contain this electricity, so it is a check on the declarations and carries no factor of its own. Panel B: product carbon footprints of the parts Appendix B marks as supplier-made (*), equal to GREET 2025's cradle-to-gate values for each part; the report reads them from the ledger.</p><p id="decl-ph"></p></div>
-  </div>
-</section>
-
-<section id="s7">
-  <h2><span class="no">OA.7</span>Report validation and apportionment</h2>
-  <p id="s7-lede"></p>
-  <div class="exhibit" id="tab-validation-x">
-    <p class="cap"><b>Table OA13.</b>The company's report (Table 3) against the ledger.</p>
-    <div class="tblwrap"><table class="bk" id="tab-validation"></table></div>
-  </div>
-  <div class="exhibit" id="fig-scope3">
-    <p class="cap"><b>Figure OA3.</b>Scope 3 emissions per vehicle: the life-cycle report against the company's report.</p>
-    <div id="scope3-chart"></div>
-  </div>
-  <div class="exhibit" id="tab-apportion-x">
-    <p class="cap"><b>Table OA14.</b>The Scope 3 emissions the company left out, apportioned to the companies behind them.</p>
-    <div class="tblwrap"><table class="bk" id="tab-apportion"></table></div>
-    <div class="notes" id="app-notes"></div>
-  </div>
-</section>
-
-<section id="s8">
-  <h2><span class="no">OA.8</span>Controls, balances and limitations</h2>
-  <p id="s8-lede"></p>
-  <div class="exhibit" id="tab-cross-x">
-    <p class="cap"><b>Table OA15.</b>Cross-party matching by counterparty pair.</p>
-    <div class="tblwrap"><table class="bk" id="tab-cross"></table></div>
-    <div class="notes"><p>After resolution, a mismatch is attributed to the party whose value was corrected, and an incomplete group to the side that was short of records. A pair is marked for follow-up when more than 5% of its groups mismatch or stay incomplete.</p></div>
-  </div>
-  <div class="exhibit" id="fig-steel">
-    <p class="cap"><b>Figure OA4.</b>Steel trucks: EVC's receipt against the mill's dispatch weight.</p>
-    <div id="steel-chart"></div>
-  </div>
-  <div class="exhibit" id="tab-sens-x">
-    <p class="cap"><b>Table OA16.</b>Sensitivity of the matching rule to a systematic error on one side.</p>
-    <div class="tblwrap"><table class="bk" id="tab-sens"></table></div>
-  </div>
-  <div class="exhibit" id="fig-pack">
-    <p class="cap"><b>Figure OA5.</b>Module-to-pack balance: enclosure mass per pack, monthly mean.</p>
-    <div id="pack-chart"></div>
-  </div>
-  <div class="exhibit" id="tab-material-x">
-    <p class="cap"><b>Table OA17.</b>Material balance and vehicle counts from committed readings.</p>
-    <div class="tblwrap"><table class="bk" id="tab-material"></table></div>
-    <div class="notes" id="mat-notes"></div>
-  </div>
-  <div class="exhibit" id="tab-controls-x">
-    <p class="cap"><b>Table OA18.</b>What each control kept out of the inputs.</p>
-    <div class="tblwrap"><table class="bk" id="tab-controls"></table></div>
-  </div>
-  <div class="exhibit" id="tab-bounds-x">
-    <p class="cap"><b>Table OA19.</b>The largest error each control lets through.</p>
-    <div class="tblwrap"><table class="bk" id="tab-bounds"></table></div>
-  </div>
-  <div class="exhibit" id="tab-mech-x">
-    <p class="cap"><b>Table OA20.</b>Which controls need a ledger shared by the counterparties.</p>
-    <div class="tblwrap"><table class="bk" id="tab-mech"></table></div>
-  </div>
-  <h3>Limitations of the demonstration</h3>
-  <ol id="limits"></ol>
 </section>
 
 <section id="s9" hidden>
-  <h2><span class="no">OA.9</span>Public testnet deployment</h2>
+  <h2><span class="no">OA.7</span>Public testnet deployment</h2>
   <p id="s9-lede"></p>
-  <p id="s9-input">The input of the deployment transaction (the first row of Table OA21) is the contract's compiled bytecode, not a function call, so a block explorer shows it as unreadable characters. The readable content is on the contract page (Contract tab: the verified source code) and, for the upload transactions below, in the explorer's "Decoded input" and "Logs" tabs.</p>
   <div class="exhibit" id="tab-sep-x">
-    <p class="cap"><b>Table OA21.</b>Showcase transactions on Sepolia, Ethereum's public test network.</p>
+    <p class="cap"><b>Table OA11.</b>Showcase transactions on Sepolia, Ethereum's public test network.</p>
     <div class="tblwrap"><table class="bk" id="tab-sep"></table></div>
     <div class="notes" id="sep-notes"></div>
   </div>
@@ -570,8 +542,8 @@ const GETS = /*__GETS_DATA__*/null;
   const tolOf = flow => RULE[flow] ? RULE[flow].tolBps / 100 : 0;
   const refDay = r => r.ref.startsWith("DAY-") ? Date.parse(r.ref.slice(4) + "T00:00:00Z") / 1000 : r.pe;
   const SIDE = ["supplier side", "buyer side", "internal"];
-  const CELL_NAME = { extraction_steel: "Raw material extraction, of which steel", extraction_lipf6: "Raw material extraction, of which LiPF6", extraction_total: "Raw material extraction, total",
-    delivery_steel: "Delivery, steel", delivery_lipf6: "Delivery, LiPF6", delivery_total: "Delivery, total", manufacturing: "Manufacturing (Scopes 1, 2 and 3)",
+  const CELL_NAME = { extraction_steel: "Raw material extraction, of which steel", extraction_lipf6: "Raw material extraction, of which LiPF6", extraction_total: "Raw material extraction",
+    delivery_steel: "Delivery, steel", delivery_lipf6: "Delivery, LiPF6", delivery_total: "Delivery", manufacturing: "Manufacturing (Scopes 1, 2 and 3)",
     operation: "Operation", eol: "End of life", total: "Life-cycle total" };
   const compOfRec = r => r.side === 0 ? DEV[r.dev].owner : r.cp || DEV[r.dev].owner;
 
@@ -616,7 +588,7 @@ const GETS = /*__GETS_DATA__*/null;
   function commitLines(lines) { const lv = levels(lines); return hex(commit(lines.length, lv[lv.length - 1][0])); }
 
   // ---------- masthead, footer
-  $("#foot").innerHTML = `All companies, devices and readings are fictional. Quantities are generated backward from Appendix B; the reconciliation shows that the pipeline carries the inputs through intact, not that the inputs are right. Times are UTC and follow the simulated 2023 timeline. Emission factors: ${esc(M.factorStatus)}.${HASLIB ? "" : " <b>The hash library did not load, so in-page verification is unavailable.</b>"}`;
+  $("#foot").innerHTML = `All companies, devices and readings are fictional. Quantities are generated backward from the life-cycle inventory (Table OA1); the reconciliation shows only that the pipeline carries the inputs through intact. Times are UTC and follow the simulated 2023 timeline. Emission factors: ${esc(M.factorStatus)}.${HASLIB ? "" : " <b>The hash library did not load, so in-page verification is unavailable.</b>"}`;
 
   // ---------- panel with back stack
   const stack = [];
@@ -656,7 +628,7 @@ const GETS = /*__GETS_DATA__*/null;
   // ---------- record detail
   function evidenceBlock(res) {
     const ok = HASLIB ? commitLines(res.evidence) === res.evidenceHash : null;
-    return `<div class="note-box res"><b>Auditor's resolution</b>${esc(res.note)}<br>Accepted value recorded in <button class="link mono" data-tx="${res.tx}">${short(res.tx)}</button> on ${dt(res.t)} UTC.
+    return `<div class="note-box res"><b>Assurance provider's resolution</b>${esc(res.note)}<br>Accepted value recorded in <button class="link mono" data-tx="${res.tx}">${short(res.tx)}</button> on ${dt(res.t)} UTC.
       <br><span class="muted">Evidence anchored by hash <span class="mono">${short(res.evidenceHash)}</span>${ok == null ? "" : ok ? "; the lines below reproduce it." : "; the lines below do not reproduce it."}</span>
       <ul>${res.evidence.map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>`;
   }
@@ -691,22 +663,22 @@ const GETS = /*__GETS_DATA__*/null;
         <dt>Transaction</dt><dd><button class="link mono" data-tx="${r.tx}">${short(r.tx)}</button></dd>
         <dt>Value as reported</dt><dd>${nativeStr(r)}</dd>
         <dt>Normalized by the contract</dt><dd>${qty(r, r.canon)}</dd>
-        ${res ? `<dt>Accepted by the auditor</dt><dd><b>${qty(r, res.accepted)}</b></dd>` : ""}
+        ${res ? `<dt>Accepted by the assurance provider</dt><dd><b>${qty(r, res.accepted)}</b></dd>` : ""}
         <dt>Raw readings</dt><dd>${fmt(r.n)}</dd>
         <dt>Commitment on-chain</dt><dd class="mono">${esc(r.root)}</dd>
       </dl>
-      ${AFLAG.get(r.id) ? `<div class="note-box warn"><b>Flagged by the auditor</b>${esc(AFLAG.get(r.id).note)}. No contract rule fired on this record; the flag (<button class="link mono" data-tx="${AFLAG.get(r.id).tx}">${short(AFLAG.get(r.id).tx)}</button>) opened it for correction.</div>` : ""}
+      ${AFLAG.get(r.id) ? `<div class="note-box warn"><b>Flagged by the assurance provider</b>${esc(AFLAG.get(r.id).note)}. No contract rule fired on this record; the flag (<button class="link mono" data-tx="${AFLAG.get(r.id).tx}">${short(AFLAG.get(r.id).tx)}</button>) opened it for correction.</div>` : ""}
       ${MISS.filter(m => m.dev === r.dev && m.pe === r.pe).map(m => `<div class="note-box bad"><b>This period was first flagged missing</b>The daily sweep found no upload ${DEV[r.dev].lag / 3600} hours after the period ended (<button class="link mono" data-tx="${m.tx}">${short(m.tx)}</button>). ${m.note ? esc(m.note) : ""}</div>`).join("")}
       ${res ? evidenceBlock(res) : ""}
       ${peers.length ? `<h4>Counterpart records (${esc(r.ref)})</h4><div class="tblwrap"><table class="bk"><thead><tr><th class="num">Record</th><th>Device</th><th class="num">Normalized</th><th>Status</th></tr></thead><tbody>
         ${peers.map(p => `<tr class="click" ${CLICK("data-rec", p.id)}><td class="num">${p.id}</td><td>${esc(DEV[p.dev].label)}</td><td class="num">${qty(p, p.canon)}</td><td>${st(p.status)}</td></tr>`).join("")}
         </tbody></table></div>${matchLine(r)}` : r.side !== 2 ? `<h4>Counterpart records</h4>${matchLine(r)}` : ""}
-      ${alloc.length ? `<h4>Table 2 figures this record carries (all ${fmt(M.vehicles)} vehicles)</h4><div class="tblwrap"><table class="bk"><thead><tr><th>Input</th><th>Table 2 cell</th><th class="num">kg</th><th class="num">Share of cell</th></tr></thead><tbody>
+      ${alloc.length ? `<h4>Table OA9 figures this record carries (all ${fmt(M.vehicles)} vehicles)</h4><div class="tblwrap"><table class="bk"><thead><tr><th>Input</th><th>Table OA9 cell</th><th class="num">kg</th><th class="num">Share of cell</th></tr></thead><tbody>
         ${alloc.map(([k, v]) => { const [i, c] = k.split("|"); const fleet = GETS.contrib[c] ? sum(Object.values(GETS.contrib[c]), x => x) * M.vehicles : 0;
           return `<tr class="click" ${CLICK("data-inp", i)}><td>${esc(INP[i].label)}</td><td>${esc(CELL_NAME[c])}</td><td class="num">${fmt(v, 2)}</td><td class="num">${fmt(v / fleet * 100, 4)}%</td></tr>`; }).join("")}
         </tbody></table></div>` : ""}
       <h4>Raw readings from the company's off-chain store</h4>
-      <p class="muted">Select a reading to see its Merkle proof: the reading and the proof are what an auditor passes to <span class="mono">GETSLedger.verifyReading(${r.id}, reading, proof)</span>.</p>
+      <p class="muted">Select a reading to see its Merkle proof: the reading and the proof are what an assurance provider passes to <span class="mono">GETSLedger.verifyReading(${r.id}, reading, proof)</span>.</p>
       <div class="leaves" id="leaves"></div>
       <p style="margin-top:8px"><button class="btn" id="verify-all" ${HASLIB ? "" : "disabled"}>Check all ${fmt(r.n)} readings against the on-chain commitment</button></p>
       <div class="verify" id="verify" hidden></div>`;
@@ -796,13 +768,13 @@ const GETS = /*__GETS_DATA__*/null;
     const decl = GETS.records.filter(r => inp.devices.includes(r.dev) && !inp.qtyDevices.includes(r.dev));
     recs.sort((a, b) => a.pe - b.pe);
     body.innerHTML = `
-      <p class="psum"><b>${fmt(inp.onchain, 4)} ${esc(inp.unit)}</b> per vehicle from the ledger${inp.appendixB == null ? " (not in Appendix B; needed by GREET's assembly step)" : Math.round(inp.onchain * 100) / 100 !== inp.appendixB ? ` (Appendix B: ${fmt(inp.appendixB, 2)}; replaced by GREET's assembly energy, Section OA.6)` : ""}${inp.supplierMade ? ", made by a supplier" : ""}. Table OA1 gives the rest of this row: the Appendix B value, the evidence and how it is measured.</p>
+      <p class="psum"><b>${fmt(inp.onchain, 4)} ${esc(inp.unit)}</b> per vehicle from the ledger${inp.appendixB == null ? " (needed by GREET's assembly step)" : Math.round(inp.onchain * 100) / 100 !== inp.appendixB ? ` (replaced by GREET's assembly energy, Section OA.6)` : ""}${inp.supplierMade ? ", made by a supplier" : ""}. Table OA1 gives the rest of this row: the evidence and how it is measured.</p>
       <dl class="kv">
         <dt>Devices</dt><dd>${inp.devices.map(d => `<span class="mono">${esc(d)}</span> <span class="muted">${esc(DEV[d].label)}</span>`).join("<br>")}</dd>
       </dl>
-      ${cells.length ? `<h4>Table 2 cells this input feeds (per vehicle)</h4><div class="tblwrap"><table class="bk"><thead><tr><th>Cell</th><th class="num">Factor (kg CO₂e)</th><th class="num">kg</th></tr></thead><tbody>
+      ${cells.length ? `<h4>Table OA9 cells this input feeds (per vehicle)</h4><div class="tblwrap"><table class="bk"><thead><tr><th>Cell</th><th class="num">Factor (kg CO₂e)</th><th class="num">kg</th></tr></thead><tbody>
         ${cells.map(([c, v]) => { const f = FACT[inp.key + "|" + c]; return `<tr class="click" data-cell="${c}" data-cellinp="${inp.key}" tabindex="0"><td>${esc(CELL_NAME[c])}</td><td class="num">${fmt(f.total, 6)}</td><td class="num">${fmt(v, 3)}</td></tr>`; }).join("")}
-        </tbody></table></div><p class="muted">Select a cell to trace it in Table OA10; the factor sources are in Table OA11.</p>` : ""}
+        </tbody></table></div><p class="muted">Select a cell to trace it in Table OA9; the factor sources are in Table OA10.</p>` : ""}
       ${inp.note ? `<p class="muted">${esc(inp.note)}</p>` : ""}
       ${decl.length ? `<h4>Declarations</h4><div class="tblwrap"><table class="bk"><thead><tr><th class="num">Record</th><th>Reference</th><th class="num">Value</th><th>Status</th></tr></thead><tbody>${decl.filter(r => !r.ref.startsWith("PCF") || r.ref === pcfRef(inp.key)).map(r => `<tr class="click" ${CLICK("data-rec", r.id)}><td class="num">${r.id}</td><td class="mono">${esc(r.ref)}</td><td class="num">${qty(r, r.eff)}</td><td>${st(r.status)}</td></tr>`).join("")}</tbody></table></div>` : ""}
       <h4>Records (${fmt(recs.length)})</h4>
@@ -816,10 +788,10 @@ const GETS = /*__GETS_DATA__*/null;
   // ---------- OA.1 overview
   function drawOverview() {
     const inv = GETS.inputs, nRej = GETS.rejections.length;
-    const flagged = GETS.records.filter(r => r.status & (2 | 4 | 16 | 64 | 128)).length;
+    const nFlagItems = ["Range warnings", "Late warnings", "Groups mismatched", "Groups closed incomplete", "Scheduled periods flagged missing"].reduce((a, k) => a + ((GETS.outcomes.find(o => o["Contract outcome"] === k) || { Count: 0 }).Count), 0);
     const TC = GETS.table2Chain.Total, pubIn = inv.filter(i => i.appendixB != null), same = pubIn.filter(i => Math.round(i.onchain * 100) / 100 === i.appendixB);
     $("#s1-lede").textContent = `This appendix documents a simulated implementation of GETS for the EV Company (EVC), which builds and delivers ${fmt(M.vehicles)} vehicles in 2023. Every input of the life-cycle assessment is measured by a registered device at EVC or one of its counterparties, checked by a smart contract before it is recorded, and read back from the ledger; the life-cycle report is then computed from the ledger with emission factors taken from the GREET 2025 models.`;
-    $("#s1-p2").textContent = `The simulation covers ${fmt(M.companies)} companies and ${fmt(M.devices)} devices. Its device readings are generated to add up to the Appendix B inventory, whose rows are GREET's own electric vehicle (conventional materials), except the delivery fuel, hub electricity and extraction electricity, which are company assumptions; Table 2 is then computed forward from the ledger. With GREET 2025 (target year ${M.greetYear}, AR6 GWP100, U.S. grid mix) the life cycle comes to ${fmt(TC.total, 0)} kg CO₂e per vehicle. Two ledgers are used: the full year runs on a local chain (Section OA.5), and a 37-transaction showcase of the rules runs on Ethereum's Sepolia test network, where each transaction can be opened on Etherscan (Section OA.9).`;
+    $("#s1-p2").textContent = `The simulation covers ${fmt(M.companies)} companies and ${fmt(M.devices)} devices. Its device readings are generated to add up to the life-cycle inventory (Table OA1), whose rows are GREET's own electric vehicle (conventional materials), except the delivery fuel, hub electricity and extraction electricity, which are company assumptions; the life-cycle emissions (Table OA9) are then computed forward from the ledger. With GREET 2025 (target year ${M.greetYear}, AR6 GWP100, U.S. grid mix) the life cycle comes to ${fmt(TC.total, 0)} kg CO₂e per vehicle. Two ledgers are used: the full year runs on a local chain (Section OA.5), and a 37-transaction showcase of the rules runs on Ethereum's Sepolia test network, where each transaction can be opened on Etherscan (Section OA.7).`;
     const nSup = GETS.companies.filter(c => c.role === 1).length;
     $("#flow").innerHTML = `<div class="flow">
       <div class="col"><div class="head">Value-chain participants</div>
@@ -834,37 +806,44 @@ const GETS = /*__GETS_DATA__*/null;
         <div class="box soft"><b>Supplier declarations</b>product carbon footprints and electricity intensities, signed by each supplier</div></div>
       <div class="arr">→</div>
       <div class="col"><div class="head">GETSLedger contract</div>
-        <div class="box"><b>Five rules</b><ol><li>Source: registered sender, device and signature</li><li>Range</li><li>Timeliness</li><li>Cross-party matching</li><li>Completeness</li></ol></div>
+        <div class="box"><b>Five rules</b><ol><li>Source and duplicate: registered sender, device and signature; no repeat</li><li>Range</li><li>Timeliness</li><li>Cross-party matching</li><li>Completeness</li></ol></div>
         <div class="box soft"><b>Assurance provider</b>flags what the rules miss; resolves with accepted values and hashed evidence</div></div>
       <div class="arr">→</div>
-      <div class="col"><div class="head">Ledger</div>
-        <div class="box"><b>${fmt(M.records)} records</b>in ${fmt(M.txs)} transactions; ${fmt(nRej)} uploads rejected; ${fmt(flagged)} records flagged and resolved</div></div>
+      <div class="col" style="align-self:start"><div class="head">Ledger</div>
+        <div class="box"><b>${fmt(M.records)} records</b>from ${fmt(M.records + nRej)} uploads: ${fmt(nRej)} rejected, ${fmt(nFlagItems)} flagged; ${fmt(M.txs)} transactions in all, including set-up and resolutions</div></div>
       <div class="arr">→</div>
       <div class="col"><div class="head">Life-cycle report</div>
-        <div class="box"><b>Reconciliation</b>the ledger reproduces ${same.length === pubIn.length ? "all " + pubIn.length : same.length + " of " + pubIn.length} Appendix B inputs to two decimals because the readings were generated from them; this tests processing and tracing, not accuracy</div>
-        <div class="box"><b>Table 2 with GREET 2025</b>${fmt(TC.total, 0)} kg CO₂e per vehicle, every figure traceable to its records</div>
-        <div class="box soft"><b>Table 3 check</b>sales from the dealer's VIN scans; omitted Scope 3 apportioned</div></div>
-      </div><div class="backline">Trace-back runs the other way: Table 2 cell → input → record → transaction → raw reading, verified against the on-chain commitment.</div>`;
+        <div class="box"><b>Reconciliation</b>the ledger reproduces ${same.length === pubIn.length ? "all " + pubIn.length : same.length + " of " + pubIn.length} design inputs to two decimals because the readings were generated from them; this tests processing and tracing, not accuracy</div>
+        <div class="box"><b>Total with GREET 2025</b>${fmt(TC.total, 0)} kg CO₂e per vehicle, every figure traceable to its records</div></div>
+      </div><div class="backline">Trace-back runs the other way: Table OA9 cell → input → record → transaction → raw reading, verified against the on-chain commitment.</div>`;
+    (function fitLedger() {
+      const fit = () => {
+        const cols = $$("#flow .flow > .col"); if (cols.length < 5) return;
+        const led = cols[3], box = led.querySelector(".box"); if (!box) return;
+        box.style.minHeight = "";
+        const top = c => c.getBoundingClientRect().top;
+        const nat = c => c.lastElementChild.getBoundingClientRect().bottom - top(c);
+        if (![cols[2], cols[4]].every(c => Math.abs(top(c) - top(led)) < 2) || !led.getBoundingClientRect().height) return;
+        const want = Math.max(nat(cols[2]), nat(cols[4])) - (box.getBoundingClientRect().top - top(led));
+        box.style.minHeight = Math.max(0, want) + "px";
+      };
+      fit(); window.addEventListener("resize", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    })();
   }
 
   // ---------- OA.2 inventory
   function drawInventory() {
-    $("#s2-lede").textContent = `Table OA1 lists the inputs of Appendix B and the two plant-energy inputs GREET's assembly step needs. For each, the per-vehicle value read from the ledger is the accepted on-chain total divided by the ${fmt(M.vehicles)} vehicles built (counted on the pack line and corroborated by the end-of-line scale, the exit gate and the dealer). Inputs for activities that occur after 2023 (use and end of life) combine an intensity measured in 2023 with Appendix B's projected activity. Select a row for the devices, records and Table 2 cells behind an input.`;
-    let html = `<thead><tr><th>Input</th><th class="num">Appendix B</th><th class="num">Ledger</th><th>Unit</th><th>Evidence</th><th>Source on the ledger</th><th class="num">Records</th></tr></thead><tbody>`;
+    $("#s2-lede").textContent = `Table OA1 lists the inputs of the life-cycle inventory and the two plant-energy inputs GREET's assembly step needs. For each, the per-vehicle value read from the ledger is the accepted on-chain total divided by the ${fmt(M.vehicles)} vehicles built (counted on the pack line and corroborated by the end-of-line scale, the exit gate and the dealer). Inputs for activities that occur after 2023 (use and end of life) combine an intensity measured in 2023 with projected activity. Select a row for the devices, records and Table OA9 cells behind an input.`;
+    let html = `<thead><tr><th>Input</th><th class="num">Ledger</th><th>Unit</th><th>Evidence</th><th>Source on the ledger</th><th class="num">Records</th></tr></thead><tbody>`;
     let stage = "";
     GETS.inputs.forEach(i => {
-      if (i.stage !== stage) { stage = i.stage; html += `<tr class="grp"><td colspan="7">${esc(stage)}</td></tr>`; }
+      if (i.stage !== stage) { stage = i.stage; html += `<tr class="grp"><td colspan="6">${esc(stage)}</td></tr>`; }
       const d = i.unit === "km" || i.key === "eol_vehicle" ? 0 : 2;
       const mark = i.appendixB != null && Math.round(i.onchain * 100) / 100 !== i.appendixB ? "†" : i.note ? "‡" : "";
-      html += `<tr class="click" ${CLICK("data-inp", i.key)}><td>${esc(i.label)}${i.supplierMade ? "*" : ""}${mark}</td><td class="num">${fmt(i.appendixB, d)}</td><td class="num">${fmt(i.onchain, d === 0 ? 1 : 3)}</td><td>${esc(i.unit)}</td><td>${esc(i.evidence)}</td><td>${esc(i.method)}</td><td class="num">${fmt(i.records)}</td></tr>`;
+      html += `<tr class="click" ${CLICK("data-inp", i.key)}><td>${esc(i.label)}${i.supplierMade ? "*" : ""}${mark}</td><td class="num">${fmt(i.onchain, d === 0 ? 1 : 3)}</td><td>${esc(i.unit)}</td><td>${esc(i.evidence)}</td><td>${esc(i.method)}</td><td class="num">${fmt(i.records)}</td></tr>`;
     });
     $("#tab-inventory").innerHTML = html + "</tbody>";
-    $("#inv-notes").innerHTML = `<p>* Produced by a supplier; per Appendix B, the LCA uses the emissions the supplier reports on its chain (Table OA12, Panel B).</p><p>† GREET's assembly step: plant electricity and natural gas (GREET's component factors already include making the parts).</p><p>‡ No emission factor of its own; the reason is in the input's panel (for example, steel, aluminum, glass and extraction electricity are already inside GREET's component and material factors).</p><p>Use-phase intensity measured in 2023: ${fmt(GETS.useIntensity, 6)} kWh per km over ${fmt(sum(GETS.useWeekly, w => w.km), 0)} km; the fleet averaged ${fmt(GETS.kmPerVehicleYear, 0)} km per vehicle-year, so the lifetime distance of ${fmt(GETS.lifetimeKm, 0)} km (${fmt(GETS.lifetimeKm / 1.609344, 0)} miles, GREET's lifetime) corresponds to about ${fmt(GETS.lifetimeKm / GETS.kmPerVehicleYear, 1)} years. End-of-life intensity: ${fmt(GETS.eolIntensity, 6)} kWh per kg processed by Recycler Y.</p>`;
-    const tot = sum(GETS.coverage, c => c.kg_per_vehicle);
-    $("#tab-coverage").innerHTML = `<thead><tr><th>Evidence behind the input</th><th class="num">kg CO₂e per vehicle</th><th class="num">Share of the life-cycle total</th></tr></thead><tbody>` +
-      GETS.coverage.map(c => `<tr><td>${esc(c.evidence)}</td><td class="num">${fmt(c.kg_per_vehicle, 1)}</td><td class="num">${pct(c.share)}</td></tr>`).join("") +
-      `<tr class="sum"><td>Life-cycle total (kg CO₂e)</td><td class="num">${fmt(tot, 1)}</td><td class="num">${pct(tot / GETS.table2Chain.Total.total)}</td></tr></tbody>`;
-    $("#cov-notes").innerHTML = `<p>Each input's contribution to the five stage totals of Table 2 (kg CO₂e, GREET 2025), grouped by the kind of evidence behind it. The use phase is the largest stage, and its input rests on an intensity measured in 2023 multiplied by the projected lifetime distance.</p>`;
+    $("#inv-notes").innerHTML = `<p>* Produced by a supplier; the life-cycle assessment uses the emissions the supplier reports on its chain (Table OA10).</p><p>† GREET's assembly step: plant electricity and natural gas (GREET's component factors already include making the parts).</p><p>‡ No emission factor of its own; the reason is in the input's panel (for example, steel, aluminum, glass and extraction electricity are already inside GREET's component and material factors).</p><p>Use-phase intensity measured in 2023: ${fmt(GETS.useIntensity, 6)} kWh per km over ${fmt(sum(GETS.useWeekly, w => w.km), 0)} km; the fleet averaged ${fmt(GETS.kmPerVehicleYear, 0)} km per vehicle-year, so the lifetime distance of ${fmt(GETS.lifetimeKm, 0)} km (${fmt(GETS.lifetimeKm / 1.609344, 0)} miles, GREET's lifetime) corresponds to about ${fmt(GETS.lifetimeKm / GETS.kmPerVehicleYear, 1)} years. End-of-life intensity: ${fmt(GETS.eolIntensity, 6)} kWh per kg processed by Recycler Y.</p>`;
   }
 
   // ---------- OA.3 devices and charts
@@ -883,37 +862,10 @@ const GETS = /*__GETS_DATA__*/null;
       });
     });
     $("#tab-devices").innerHTML = html + "</tbody>";
-    const pick = $("#day-pick");
-    pick.onchange = () => dayChart(pick.value);
-    $$("[data-day]").forEach(b => b.onclick = () => { pick.value = b.dataset.day; dayChart(b.dataset.day); });
-    dayChart(pick.value);
     useChart();
   }
   function svgEl(w, h, inner) { return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`; }
   function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 1.2, 1.6, 2, 2.4, 3, 4, 5, 6, 8, 10]) if (m * p >= v) return m * p; return 10 * p; }
-  function dayChart(day) {
-    const recs = BY_KEY.get("ELECTRICITY|DAY-" + day) || [];
-    const u = recs.find(r => r.dev === "UTIL/RM-01"), subs = recs.filter(r => r.dev.startsWith("EVC/SM-"));
-    if (!u) { $("#day-chart").innerHTML = '<p class="muted">No data for that day.</p>'; return; }
-    const ukw = u.leaves.v.map(v => Number(v) * 4);
-    const hourly = Array.from({ length: 24 }, (_, h) => sum(subs, r => Number(r.leaves.v[h + 1]) - Number(r.leaves.v[h])));
-    const W = 760, H = 270, L = 56, R = 16, T = 14, B = 34, iw = W - L - R, ih = H - T - B;
-    const ymax = niceMax(Math.max(...ukw, ...hourly) * 1.05);
-    const x = i => L + i / 96 * iw, y = v => T + ih - v / ymax * ih;
-    let g = "";
-    for (let k = 0; k <= 4; k++) { const v = ymax * k / 4; g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`; }
-    for (let hh = 0; hh <= 24; hh += 6) g += `<text x="${x(hh * 4)}" y="${H - 14}" text-anchor="${hh === 0 ? "start" : hh === 24 ? "end" : "middle"}">${pad(hh)}:00</text>`;
-    const area = `M${x(0)},${y(0)} ` + ukw.map((v, i) => `L${x(i)},${y(v)} L${x(i + 1)},${y(v)}`).join(" ") + ` L${x(96)},${y(0)} Z`;
-    const step = hourly.map((v, h) => `${h ? "L" : "M"}${x(h * 4)},${y(v)} L${x(h * 4 + 4)},${y(v)}`).join(" ");
-    const usum = cq(u), ssum = sum(subs, cq);
-    $("#day-chart").innerHTML = svgEl(W, H, `${g}<text class="lab" x="${L}" y="10">kW</text>
-      <path d="${area}" fill="#ecebe5" stroke="none"/>
-      <path d="${ukw.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)} L${x(i + 1)},${y(v)}`).join(" ")}" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
-      <path d="${step}" fill="none" stroke="#1f4e79" stroke-width="1.8" stroke-dasharray="5 3"/>
-      <line class="axis" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>`) +
-      `<div class="legend"><span><i></i>Utility U revenue meter, 15-minute (${fmt(usum)} kWh for the day)</span><span><i style="border-top:2px dashed #1f4e79"></i>EVC sub-meters, hourly (${subs.length} of 4 on the ledger: ${fmt(ssum)} kWh, ${fmt(ssum / usum * 100, 1)}% of the utility meter)</span></div>
-      <p class="notes">Records for ${esc(day)}: ${[u, ...subs].map(r => `<button class="link" data-rec="${r.id}">${esc(r.dev)}</button>`).join(", ")}; status of the day: ${st(u.status)}.</p>`;
-  }
   function useChart() {
     const W = GETS.useWeekly, n = W.length;
     const Wd = 760, H = 330, L = 60, R = 60, T = 16, mid = 196, B = 34, iw = Wd - L - R;
@@ -941,20 +893,20 @@ const GETS = /*__GETS_DATA__*/null;
 
   // ---------- OA.4 contract
   function drawContract() {
-    $("#s4-lede").textContent = `The contract checks every upload in the same transaction that would store it. Rejected uploads store nothing but remain on-chain as transactions and events. Warnings and mismatches are stored as flags on the record; each flagged record is closed by the assurance provider, who appends an accepted value and the hash of the evidence relied on.`;
-    $("#tab-rules").innerHTML = `<thead><tr><th>Rule</th><th>What the contract checks</th><th>Outcome when it fails</th></tr></thead><tbody>
-      <tr><td>1. Source verification</td><td>The sender is a registered company; the device is registered, active and owned by the sender; the signature over the data recovers to the device's key</td><td>Rejected</td></tr>
-      <tr><td>2. Range</td><td>The normalized value lies within the range registered for the device</td><td>Recorded with a range warning</td></tr>
-      <tr><td>3. Timeliness</td><td>The upload arrives within the device's deadline; a period ending more than one hour in the future is refused</td><td>Recorded late, or rejected</td></tr>
-      <tr><td>4. Cross-party matching</td><td>Supplier and buyer values for the same shipment, day, week or month agree within the flow's tolerance, after the expected ratio</td><td>Both records flagged mismatch</td></tr>
-      <tr><td>5. Completeness</td><td>A group still missing records after its closing lag is closed incomplete; a scheduled daily upload that has not arrived is flagged missing</td><td>Records flagged incomplete; period flagged missing</td></tr></tbody>`;
+    $("#s4-lede").textContent = `The contract checks every upload in the same transaction that would store it. Rejected uploads store nothing but remain on-chain as transactions and events. Flagged uploads are stored with their flags; each flagged record is closed by the assurance provider, who appends an accepted value and the hash of the evidence relied on. Each upload carries a reference number: the bill of lading for a shipment, or the period covered for a periodic upload.`;
+    $("#tab-rules").innerHTML = `<thead><tr><th>Rule</th><th>What the contract checks</th><th>Outcome when the check fails</th></tr></thead><tbody>
+      <tr><td>1. Source and duplicate check</td><td>The sender is a registered company; the device is registered, active and owned by the sender; the signature on the data matches the device's registered key; the upload is not already recorded for the same device, counterparty and reference number (a bill of lading or a period)</td><td>Rejected and logged as an event</td></tr>
+      <tr><td>2. Range</td><td>The normalized value lies within the range registered for the device</td><td>Stored and flagged out of range</td></tr>
+      <tr><td>3. Timeliness</td><td>The upload arrives within the device's deadline; an upload for a period that ends more than one hour in the future is refused</td><td>Stored and flagged as late, or rejected</td></tr>
+      <tr><td>4. Cross-party matching</td><td>Supplier and buyer values for the same shipment, day, week or month agree within the flow's tolerance (for example, 0.5 percent for steel)</td><td>Both records flagged as a mismatch</td></tr>
+      <tr><td>5. Completeness</td><td>Each matching group has all its supplier and buyer records by the end of the flow's closing lag; each scheduled upload arrives within the device's deadline</td><td>Records flagged incomplete; period flagged missing</td></tr></tbody>`;
     const FLOWNAME = f => f.replace(/_/g, " ").toLowerCase();
     $("#tab-matchrules").innerHTML = `<thead><tr><th>Flow</th><th>Supplier side</th><th>Buyer side</th><th class="num">Expected buyer ÷ supplier</th><th class="num">Tolerance</th><th class="num">Closing lag</th></tr></thead><tbody>` +
       Object.entries(RULE).map(([f, r]) => {
         const sup = GETS.devices.filter(d => d.flow === f && d.side === 0).map(d => d.id), buy = GETS.devices.filter(d => d.flow === f && d.side === 1).map(d => d.id);
-        return `<tr><td>${esc(FLOWNAME(f))}</td><td class="mono">${esc(sup.join(", "))}</td><td class="mono">${esc(buy.join(", "))}${r.receipt > 1 ? ` <span class="muted">(${r.receipt} records)</span>` : ""}</td><td class="num">${fmt(r.ratioBps / 100, 0)}%</td><td class="num">±${fmt(r.tolBps / 100, 1)}%</td><td class="num">${r.closeLag >= 86400 ? r.closeLag / 86400 + " d" : r.closeLag / 3600 + " h"}</td></tr>`;
+        return `<tr><td>${esc(FLOWNAME(f))}</td><td class="mono">${esc(sup.join(", "))}</td><td class="mono">${esc(buy.join(", "))}</td><td class="num">${fmt(r.ratioBps / 100, 0)}%</td><td class="num">±${fmt(r.tolBps / 100, 1)}%</td><td class="num">${r.closeLag >= 86400 ? r.closeLag / 86400 + " d" : r.closeLag / 3600 + " h"}</td></tr>`;
       }).join("") + "</tbody>";
-    $("#tab-outcomes").innerHTML = `<thead><tr><th>Outcome</th><th class="num">Count</th></tr></thead><tbody>` + GETS.outcomes.map(o => `<tr><td>${esc(o["Contract outcome"])}</td><td class="num">${fmt(o.Count)}</td></tr>`).join("") + "</tbody>";
+    { const OC = Object.fromEntries(GETS.outcomes.map(o => [o["Contract outcome"], o.Count])); const OL = {"Range warnings": "Flagged: out of range", "Late warnings": "Flagged: late", "Groups mismatched": "Flagged: mismatch (groups)", "Groups closed incomplete": "Flagged: group incomplete", "Scheduled periods flagged missing": "Flagged: period missing"}; const REJ = ["Rejected: unauthorized sender", "Rejected: unregistered device", "Rejected: invalid signature", "Rejected: duplicate"], FLG = ["Range warnings", "Late warnings", "Groups mismatched", "Groups closed incomplete", "Scheduled periods flagged missing"]; const OG = [["1. Source and duplicate check", REJ], ["2. Range", ["Range warnings"]], ["3. Timeliness", ["Late warnings"]], ["4. Cross-party matching", ["Groups mismatched"]], ["5. Completeness", ["Groups closed incomplete", "Scheduled periods flagged missing"]]]; const SUMS = {"Rejected: duplicate": REJ, "Scheduled periods flagged missing": FLG}; $("#tab-outcomes").innerHTML = `<thead><tr><th>Rule</th><th>Outcome</th><th class="num">Count</th><th class="num">Sum</th></tr></thead><tbody>` + OG.map(([lab, outs], gi) => outs.map((o, j) => `<tr${j === 0 && gi > 0 ? ' style="border-top:1px solid var(--hair)"' : ""}>${j === 0 ? `<td rowspan="${outs.length}" style="vertical-align:top">${esc(lab)}</td>` : ""}<td>${esc(OL[o] || o)}</td><td class="num">${fmt(OC[o])}</td><td class="num">${SUMS[o] ? fmt(SUMS[o].reduce((s, k) => s + OC[k], 0)) : ""}</td></tr>`).join("")).join("") + "</tbody>"; }
     GETS.events.forEach(e => { e.recs = (e.recs || []).filter(i => REC.has(i)); e.txs = (e.txs || []).filter(h => TX.has(h)); });
     $("#tab-events").innerHTML = `<thead><tr><th>Activity date</th><th>Problem</th><th>Control</th><th>On the ledger</th></tr></thead><tbody>` +
       GETS.events.map(e => `<tr class="${e.recs.length || e.txs.length ? "click" : ""}" ${e.recs.length ? CLICK("data-rec", e.recs[0]) : e.txs.length ? CLICK("data-tx", e.txs[0]) : ""}><td class="num" style="text-align:left">${esc(e.date)}${e.chain && e.chain !== e.date ? `<span class="sub">on the chain ${esc(e.chain)}</span>` : ""}</td><td><b style="font-weight:600">${esc(e.title)}</b><span class="sub">${esc(e.text)}</span></td><td>${esc(e.control)}</td><td>${[...e.recs.slice(0, 4).map(i => `<button class="link" data-rec="${i}">record ${i}</button>`), ...e.txs.map(h => `<button class="link mono" data-tx="${h}">${short(h)}</button>`)].join("<br>")}${e.recs.length > 4 ? `<br><span class="muted">and ${e.recs.length - 4} more</span>` : ""}</td></tr>`).join("") + "</tbody>";
@@ -964,12 +916,12 @@ const GETS = /*__GETS_DATA__*/null;
     const groups = [], byK = new Map();
     flagged.forEach(r => { const res = RES.get(r.id), key = r.dev + "|" + r.status + "|" + (res ? res.note : "");
       if ((r.status & 128) && byK.has(key)) { byK.get(key).push(r); return; } const g = [r]; groups.push(g); if (r.status & 128) byK.set(key, g); });
-    $("#tab-flagged").innerHTML = `<thead><tr><th class="num">Record</th><th>Recorded (UTC)</th><th>Device, reference</th><th class="num">Reported</th><th>Flags</th><th class="num">Accepted</th><th>Auditor's note</th></tr></thead><tbody>` +
+    $("#tab-flagged").innerHTML = `<thead><tr><th class="num">Record</th><th>Recorded (UTC)</th><th>Device, reference</th><th class="num">Reported</th><th>Flags</th><th class="num">Accepted</th><th>Assurance provider's note</th></tr></thead><tbody>` +
       groups.map(g => { const r = g[0], z = g[g.length - 1], res = RES.get(r.id), many = g.length > 1;
         const rep = many ? `${fmt(sum(g, cq), 1)} ${cu(r)[0]} in all` : qty(r, r.canon);
         const acc = res ? (many ? `${fmt(sum(g, x => Number(RES.get(x.id).accepted) / cu(x)[1]), 1)} ${cu(r)[0]} in all` : qty(r, res.accepted)) : "open";
         return `<tr class="click" ${CLICK("data-rec", r.id)}><td class="num">${r.id}${many ? `–${z.id}<span class="sub">${g.length} records</span>` : ""}</td><td class="num" style="text-align:left">${dt(r.t)}${many ? `<span class="sub">to ${dt(z.t)}</span>` : ""}</td><td><span class="mono">${esc(r.dev)}</span><span class="sub mono">${esc(r.ref)}${many ? " … " + esc(z.ref.replace("DAY-", "")) : ""}</span></td><td class="num">${rep}</td><td>${st(r.status)}</td><td class="num">${acc}</td><td>${res ? esc(res.note) : ""}</td></tr>`; }).join("") + "</tbody>";
-    $("#tab-missing").innerHTML = `<thead><tr><th>Device</th><th>Day</th><th>Flagged (UTC)</th><th>Upload arrived as</th><th>Auditor's note</th></tr></thead><tbody>` +
+    $("#tab-missing").innerHTML = `<thead><tr><th>Device</th><th>Day</th><th>Flagged (UTC)</th><th>Upload arrived as</th><th>Assurance provider's note</th></tr></thead><tbody>` +
       MISS.map(m => { const r = GETS.records.find(x => x.dev === m.dev && x.pe === m.pe); return `<tr class="click" ${CLICK("data-tx", m.tx)}><td class="mono">${esc(m.dev)}</td><td>${esc(m.day)}</td><td>${dt(m.t)}</td><td>${r ? `<button class="link" data-rec="${r.id}">record ${r.id}</button> ${st(r.status)}` : "none"}</td><td>${esc(m.note || "open")}</td></tr>`; }).join("") + "</tbody>";
   }
 
@@ -991,7 +943,7 @@ const GETS = /*__GETS_DATA__*/null;
       if (later) html += `<span class="sub">record now: ${[later & 8 ? "matched" : "", later & 16 ? "mismatch" : "", later & 64 ? "incomplete" : "", later & 32 ? "resolved" : "", later & 128 ? "audit flag" : ""].filter(Boolean).join(", ")}</span>`;
     } else if (ev("Resolved")) { tags.add("resolved"); html = `<span class="st res">resolution, record ${ev("Resolved").args.id}</span>`; }
     else if (ev("MissingResolved")) { tags.add("resolved"); html = '<span class="st res">missing period resolved</span>'; }
-    else if (ev("AuditFlagged")) { tags.add("audit"); html = `<span class="st warn">auditor flag, record ${ev("AuditFlagged").args.id}</span>`; }
+    else if (ev("AuditFlagged")) { tags.add("audit"); html = `<span class="st warn">assurance provider's flag, record ${ev("AuditFlagged").args.id}</span>`; }
     else if (ev("PeriodMissing")) { tags.add("missing"); html = `<span class="st bad">missing period, ${dday(ev("PeriodMissing").args.periodEnd)}</span>`; }
     else if (ev("Incomplete")) { tags.add("incomplete"); html = `<span class="st bad">closed incomplete, ${esc(ev("Incomplete").args.refId)}</span>`; }
     else { const n0 = t.events[0] ? t.events[0].name : t.fn; html = `<span class="st">${esc(n0.replace(/([A-Z])/g, " $1").trim().toLowerCase())}</span>`; }
@@ -1008,7 +960,15 @@ const GETS = /*__GETS_DATA__*/null;
     });
   }
   function drawLedger() {
-    $("#s5-lede").textContent = `Table OA9 lists every transaction on the local chain, from deployment and registration to the last resolution. Select a row for its decoded input, the device signature recovered from it, and the events it emitted. These hashes belong to the local chain (chain id 31337) and cannot be looked up on Etherscan. Here a reader checks them: the row shows the device signature recovered from the transaction's input, and a record's raw readings can be checked against the commitment stored on the chain. The transactions on the public network are in Section OA.9.`;
+    $("#s5-lede").textContent = `Table OA8 counts the records and transactions on the local chain, and Panel C lists every transaction, from deployment and registration to the last resolution. These hashes belong to the local chain (chain id 31337) and cannot be looked up on Etherscan. The transactions on the public network are in Section OA.7.`;
+    {
+      const nRej = GETS.rejections.length, nFlag = GETS.records.filter(r => r.status & (2 | 4 | 16 | 64 | 128)).length, nRec = GETS.records.length;
+      $("#tab-recsum").innerHTML = `<thead><tr><th>Outcome</th><th class="num">Count</th></tr></thead><tbody><tr><td>Accepted, no flag</td><td class="num">${fmt(nRec - nFlag)}</td></tr><tr><td>Accepted and flagged (by the rules or the assurance provider)</td><td class="num">${fmt(nFlag)}</td></tr><tr class="sum"><td>Records on the ledger</td><td class="num">${fmt(nRec)}</td></tr><tr><td>Rejected</td><td class="num">${fmt(nRej)}</td></tr><tr class="sum"><td>Uploads submitted</td><td class="num">${fmt(nRec + nRej)}</td></tr></tbody>`;
+      const cnt = fns => GETS.txs.filter(t => fns.includes(t.fn)).length;
+      const nUp = cnt(["submit"]), nAdm = cnt(["deploy", "registerCompany", "registerDevice", "setFlowRule", "setSchedule", "deactivateDevice", "closeMatch", "closePeriod"]), nAud = cnt(["auditFlag", "resolve", "resolveMissing"]);
+      $("#tab-txsum").innerHTML = `<thead><tr><th>Category</th><th class="num">Count</th></tr></thead><tbody><tr><td>Uploads</td><td class="num">${fmt(nUp)}</td></tr><tr><td>Set-up, governance and closing</td><td class="num">${fmt(nAdm)}</td></tr><tr><td>Assurance provider: flags and resolutions</td><td class="num">${fmt(nAud)}</td></tr><tr class="sum"><td>All transactions</td><td class="num">${fmt(GETS.txs.length)}</td></tr></tbody>`;
+      $("#txsum-notes").innerHTML = `<p>Set-up, governance and closing: deploy, registerCompany, registerDevice, setFlowRule, setSchedule, deactivateDevice, closeMatch and closePeriod. Assurance provider: auditFlag, resolve and resolveMissing. The assurance provider resolved every flagged record.</p>`;
+    }
     LROWS = ledgerRows();
     GETS.devices.forEach(d => $("#f-dev").insertAdjacentHTML("beforeend", `<option value="${esc(d.id)}">${esc(d.id)}</option>`));
     [...new Set(LROWS.map(r => r.month))].forEach(m => $("#f-month").insertAdjacentHTML("beforeend", `<option>${m}</option>`));
@@ -1029,7 +989,7 @@ const GETS = /*__GETS_DATA__*/null;
     $("#pg-next").onclick = () => { LP++; renderLedger(); };
   }
 
-  // ---------- OA.6 Table 2
+  // ---------- OA.6 Table 3
   let CELL = "extraction_total", INPK = null, SHOWALL = false;
   const T2PUB = GETS.table2Full, COLS = GETS.table2Cols;
   function cellInputs(c) {
@@ -1039,25 +999,47 @@ const GETS = /*__GETS_DATA__*/null;
     return agg;
   }
   function drawTable2() {
-    $("#s6-lede").textContent = `Each cell of Table 2 is the sum, over the inputs that feed it, of the input per vehicle read from the ledger multiplied by its GREET 2025 emission factor (Table OA11). The table is the result from the ledger. Select any figure in the bold Total row to see the inputs it rests on, the records that carry each input, and, from any record, the transaction and the raw readings, which can be checked against the commitment stored on-chain.`;
-    const head = `<thead><tr><th></th><th colspan="3">Raw material extraction</th><th colspan="3">Delivery</th><th>Manufacturing</th><th>Operation</th><th>End of life</th><th></th></tr>
-      <tr><th>kg per vehicle</th><th>of which steel</th><th>of which LiPF6</th><th>Total</th><th>Steel</th><th>LiPF6</th><th>Total</th><th>Scope 1, 2 and 3 (Table OA10a)</th><th>Scope 3</th><th>Scope 3</th><th>Total</th></tr></thead>`;
-    const empty = c => GETS.cellInputs[c] && GETS.cellInputs[c].length === 0;
-    const grp = t => `<tr class="grp"><td colspan="${COLS.length + 1}">${t}</td></tr>`;
-    const pubRow = (label, vals, cls = "") => `<tr class="${cls}"><td>${label}</td>${vals.map(v => `<td class="num">${fmt(v, 3)}</td>`).join("")}</tr>`;
-    const chRow = (label, g, cls = "") => `<tr class="${cls}"><td>${label}</td>${COLS.map(c => `<td class="num">${empty(c) ? "–" : fmt(GETS.table2Chain[g][c], 3)}</td>`).join("")}</tr>`;
-    const totRow = `<tr class="total sum"><td>Total, kg CO₂e</td>${COLS.map(c => empty(c) ? `<td class="num">–</td>` : `<td class="num cell" data-cell="${c}" tabindex="0" role="button" aria-label="Trace ${CELL_NAME[c]}">${fmt(GETS.table2Chain.Total[c], 3)}</td>`).join("")}</tr>`;
-    $("#tab-t2").innerHTML = head + "<tbody>" + grp(`GREET 2025, inputs from the ledger`) + ["CO2", "CH4", "N2O"].map(g => chRow(sub2(g), g)).join("") + chRow("Other GHGs (CO₂e)", "OTHER") + totRow +
-      `</tbody>`;
-    $("#t2-notes").innerHTML = `<p>CO₂ includes the carbon in VOC and CO, as GREET reports it. Other GHGs are the fluorinated gases GREET counts in components and batteries. The ledger Total is CO₂e: CO₂ + ${fmt(M.gwp.CH4, 1)} × CH₄ + ${fmt(M.gwp.N2O, 0)} × N₂O + other GHGs (AR6 GWP100). The steel and LiPF6 lines are &ldquo;of which&rdquo; figures and are not added to the extraction total. The two delivery sub-columns have no GREET counterpart and are not computed. Emission factors: ${esc(M.factorStatus)}.</p>`;
+    $("#s6-lede").textContent = `Each life-cycle stage's emissions are the sum, over the inputs that feed it, of the input per vehicle read from the ledger multiplied by its GREET 2025 emission factor (Table OA10). Table OA9 gives the result.`;
+    const GWV = [1, M.gwp.CH4, M.gwp.N2O, 1];
+    const val = (cell, inp) => { const f = GETS.factors.find(x => x.input === inp && x.cell === cell), q = INP[inp].onchain, g = [q * f.CO2, q * f.CH4 * GWV[1], q * f.N2O * GWV[2], q * f.OTHER]; return g.concat(g.reduce((s, x) => s + x, 0)); };
+    const sumv = items => items.map(([c, i]) => val(c, i)).reduce((s, v) => s.map((x, k) => x + v[k]), [0, 0, 0, 0, 0]);
+    const r10 = x => Math.round(x * 10);
+    const lr = (exact, target) => { const fl = exact.map(x => Math.floor(x * 10 + 1e-9)); const rem = target - fl.reduce((s, x) => s + x, 0); const ord = exact.map((x, i) => i).sort((p, q) => (exact[q] * 10 - fl[q]) - (exact[p] * 10 - fl[p])); const o = fl.slice(); for (let k = 0; k < rem; k++) o[ord[k]]++; return o; };
+    const ex = (...k) => k.map(x => ["extraction_total", x]);
+    const on = (c, ...k) => k.map(x => [c, x]);
+    const STG = [
+      { name: "Raw material extraction", cell: "extraction_total", scope: "Scope 3", lines: [
+        ["Vehicle body and chassis", ex("body", "chassis")], ["Powertrain, motor and electronics", ex("powertrain", "transmission", "traction_motor", "controller")],
+        ["Li-ion battery pack", ex("li_ion_bom")], ["Lead-acid battery, fluids and adhesives", ex("lead_acid", "brake_fluid", "transmission_fluid", "coolant", "windshield_fluid", "adhesives")]] },
+      { name: "Delivery", cell: "delivery_total", scope: "Scope 3", lines: [["Transport fuel (diesel)", on("delivery_total", "delivery_fuel")], ["Electricity", on("delivery_total", "delivery_kwh")]] },
+      { name: "Manufacturing", cell: "manufacturing", scope: "Scope 1 (46.5%), 2 (34.3%) and 3 (19.2%)", lines: [["Electricity", on("manufacturing", "mfg_kwh")], ["Natural gas", on("manufacturing", "mfg_ng")], ["Painting", on("manufacturing", "mfg_paint")]] },
+      { name: "Operation", cell: "operation", scope: "Scope 3", lines: [["Charging electricity", on("operation", "operation_kwh")], ["Tire replacement", on("operation", "tires")], ["Lead-acid battery replacement", on("operation", "lead_acid")], ["Brake fluid", on("operation", "brake_fluid")], ["Transmission fluid", on("operation", "transmission_fluid")], ["Engine coolant", on("operation", "coolant")], ["Windshield fluid", on("operation", "windshield_fluid")]] },
+      { name: "End of life", cell: "eol", scope: "Scope 3", lines: [["Electricity", on("eol", "eol_kwh")], ["Brake fluid", on("eol", "brake_fluid")], ["Transmission fluid", on("eol", "transmission_fluid")]] }];
+    const stV = STG.map(s => s.lines.map(l => sumv(l[1])));
+    const stE = stV.map(lv => [0, 1, 2, 3, 4].map(k => lv.reduce((s, v) => s + v[k], 0)));
+    const GT = stE.reduce((s, e) => s + e[4], 0);
+    const stT = stE.map(e => r10(e[4]));
+    const stSh = lr(stE.map(e => e[4] / GT * 100), 1000);
+    const f1 = t => fmt(t / 10, 1);
+    const memoOf = (cell, inp) => { const v = val(cell, inp), t = r10(v[4]); return { c: lr(v.slice(0, 4), t), t, s: r10(v[4] / GT * 100) }; };
+    const trow = (cls, label, cells, total, share, scope, key) => `<tr class="${cls}"><td>${label}</td>${cells.map(c => `<td class="num">${f1(c)}</td>`).join("")}<td class="num${key ? " cell" : ""}"${key ? ` data-cell="${key}" tabindex="0" role="button" aria-label="Trace ${CELL_NAME[key]}"` : ""}>${f1(total)}</td><td class="num">${f1(share)}</td><td>${scope}</td></tr>`;
+    let body = "", gCells = [0, 0, 0, 0], gShare = 0;
+    STG.forEach((s, si) => {
+      const sc = lr(stE[si].slice(0, 4), stT[si]);
+      const cols = [0, 1, 2, 3].map(g => lr(stV[si].map(v => v[g]), sc[g]));
+      const lsh = lr(stV[si].map(v => v[4] / GT * 100), stSh[si]);
+      body += trow("stage", s.name, sc, stT[si], stSh[si], s.scope, s.cell);
+      s.lines.forEach((l, li) => { const lc = [0, 1, 2, 3].map(g => cols[g][li]); body += trow("sub", l[0], lc, lc.reduce((x, y) => x + y, 0), lsh[li], "", null); });
+      gCells = gCells.map((x, g) => x + sc[g]); gShare += stSh[si];
+    });
+    const gTot = stT.reduce((x, y) => x + y, 0);
+    body += trow("total sum", "Total", gCells, gTot, gShare, "", "total");
+    const head = `<thead><tr><th>kg CO₂e per vehicle</th><th class="num">CO₂</th><th class="num">CH₄</th><th class="num">N₂O</th><th class="num">Other GHGs</th><th class="num">Total</th><th class="num">Share, %</th><th>Scope</th></tr></thead>`;
+    $("#tab-t2").innerHTML = head + "<tbody>" + body + `</tbody>`;
+    $("#t2-notes").innerHTML = `<p><b>Note:</b> CO₂ includes the carbon in VOC and CO, as GREET reports it. Other GHGs are the fluorinated gases GREET counts in components and batteries. All columns are in kg CO₂e: CH₄ is weighted by ${fmt(M.gwp.CH4, 1)} and N₂O by ${fmt(M.gwp.N2O, 0)} (AR6 GWP100), so each row adds across and each stage adds down to its total. Each line is the quantity recorded on the ledger multiplied by its GREET factor (Table OA10); the extraction lines group inputs of the same kind. Share is the percentage of the life-cycle total, and scope applies to the stage as a whole. For manufacturing, the percentages in the Scope column are the shares of the stage. Figures are rounded to one decimal, with the rounding adjusted so that rows and columns add. Emission factors: ${esc(M.factorStatus)}.</p>`;
     (function () {
       const SC = GETS.scope, M2 = SC.stage_manufacturing;
-      $("#tab-scope").innerHTML = `<thead><tr><th>GHG Protocol scope</th><th>Source</th><th class="num">kg CO₂e per vehicle</th><th class="num">Share of manufacturing</th></tr></thead><tbody>` +
-        SC.rows.map(r => `<tr><td>${esc(r.scope)}</td><td>${esc(r.source)}</td><td class="num">${fmt(r.kg_CO2e_per_vehicle, 2)}</td><td class="num">${pct(r.share_of_manufacturing, 1)}</td></tr>`).join("") +
-        `<tr class="sum"><td>Scope 1 and 2</td><td></td><td class="num">${fmt(SC.scope12, 2)}</td><td class="num">${pct(SC.scope12 / M2, 1)}</td></tr>` +
-        `<tr class="sum"><td>Scope 3</td><td></td><td class="num">${fmt(SC.scope3_manufacturing, 2)}</td><td class="num">${pct(SC.scope3_manufacturing / M2, 1)}</td></tr>` +
-        `<tr class="sum"><td>Manufacturing column</td><td></td><td class="num">${fmt(M2, 2)}</td><td class="num">100.0%</td></tr></tbody>`;
-      $("#scope-notes").innerHTML = `<p>The GHG Protocol sorts emissions by who controls the source, not by life-cycle stage. For EVC, Scope 1 is the natural gas burned in the plant and the solvent carbon released in the paint shop; Scope 2 is the generation of the electricity the plant consumes (location-based, GREET's U.S. mix); Scope 3, Category 1 is the paint, which a paint supplier makes; Scope 3, Category 3 is the extraction and transport of the fuels and the generation lost in transmission and distribution (${pct(SC.td_loss, 2)} in GREET). GREET reports the electricity factor as feedstock (fuel extraction and transport) plus generation, and the natural-gas factor as upstream plus combustion; the split uses those cells and the loss factor (Section 1b of the notebook), and the parts add back to the GREET factor. The loss factor is applied to the generation column as a whole. The other stages are Scope 3: extraction (Category 1), delivery (Category 4 or 9, depending on who pays the carrier), operation (Category 11) and end of life (Category 12). The life-cycle total does not change; ${fmt(SC.scope3, 1)} of ${fmt(SC.total, 1)} kg CO₂e (${pct(SC.scope3_share, 1)}) is Scope 3. If the whole manufacturing column (${fmt(M2, 1)} kg) were counted as Scope 1 and 2, as a stage-by-stage mapping would do, Scope 3 would be ${pct(SC.stage_basis.scope3_share, 1)} of the total. GREET's component factors include fabrication and sit in the extraction column; the saved workbook does not separate fabrication, so parts that EVC makes itself are counted as purchased (Category 1) rather than as EVC's own Scope 1 and 2.</p>`;
+      $("#scope-notes").innerHTML = `<p><b>Note on scopes:</b> Scopes follow the GHG Protocol and are assigned by who controls the source, not by stage. At EVC's plant, Scope 1 is the natural gas burned and the solvent carbon released in the paint shop, and Scope 2 is the electricity the plant consumes (location-based, GREET's U.S. mix). Everything else is Scope 3: the paint made by a supplier (Category 1); the extraction and transport of the plant's fuels and the grid losses on its electricity (Category 3, ${pct(SC.td_loss, 2)} in GREET); extraction (Category 1); delivery (Category 4 or 9, depending on who pays the carrier); operation (Category 11); and end of life (Category 12). Per vehicle, manufacturing emits 313.0 kg CO₂e of Scope 1 (natural gas 308.0, solvent carbon 5.0), 231.2 of Scope 2 and 129.0 of Scope 3 (paint 33.4, upstream fuels and transmission losses 95.6). Over the life cycle, ${fmt(SC.scope3, 1)} of ${fmt(SC.total, 1)} kg CO₂e (${pct(SC.scope3_share, 1)}) is Scope 3. GREET's component factors include fabrication and sit in extraction, so parts that EVC makes itself are counted as purchased (Category 1). The split of the plant's energy uses GREET's feedstock and generation cells and its transmission and distribution loss (notebook Section 1b).</p>`;
     })();
     $("#tab-t2").onclick = e => { const td = e.target.closest("td.cell"); if (td) selectCell(td.dataset.cell, null, false); };
     $("#tab-t2").onkeydown = e => { const td = e.target.closest("td.cell"); if (td && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); selectCell(td.dataset.cell, null, false); } };
@@ -1088,142 +1070,48 @@ const GETS = /*__GETS_DATA__*/null;
     const shown = SHOWALL ? rows : rows.slice(0, 150);
     const fct = FACT[INPK + "|" + c];
     let extra = "";
-    if (INPK === "extraction_kwh") extra = `<p class="muted">Electricity used to produce what EVC received: each supplier's declared intensity (Table OA12, Panel A) × the kilograms EVC received from it. ${GETS.epd.map(e => `<button class="link" data-rec="${e.record}">${esc(e.name)} ${fmt(e.intensity, 3)} kWh/kg</button>`).join("; ")}.</p>`;
+    if (INPK === "extraction_kwh") extra = `<p class="muted">Electricity used to produce what EVC received: each supplier's declared intensity × the kilograms EVC received from it. ${GETS.epd.map(e => `<button class="link" data-rec="${e.record}">${esc(e.name)} ${fmt(e.intensity, 3)} kWh/kg</button>`).join("; ")}.</p>`;
     if (INPK === "operation_kwh") extra = `<p class="muted">Measured intensity × projected activity: ${fmt(GETS.useIntensity, 6)} kWh per km (Charging Network N's accepted meter values ÷ the distance on EVC's connected-vehicle platform, 2023) × ${fmt(GETS.lifetimeKm, 0)} km lifetime distance from EVC's LCA parameter set (<button class="link" data-rec="${(BY_DEV.get("EVC/LCA-01") || [{}])[0].id}">record ${(BY_DEV.get("EVC/LCA-01") || [{}])[0].id}</button>). Records below carry the measured grid energy.</p>`;
     if (INPK === "eol_kwh") extra = `<p class="muted">Measured intensity × projected activity: ${fmt(GETS.eolIntensity, 6)} kWh per kg processed by Recycler Y in 2023 (Utility V's revenue meter ÷ Y's weighbridge) × the ${fmt(INP.eol_vehicle.onchain, 1)} kg vehicle mass from EVC's end-of-line scale.</p>`;
     if (["eol_vehicle", "eol_battery"].includes(INPK)) extra = `<p class="muted">Measured at production in 2023 and carried to end of life unchanged.</p>`;
     const pcf = GETS.pcf.find(p => p.input === INPK);
     if (pcf) extra = `<p class="muted">Factor scaled to ${esc(COMP[pcf.supplier].name)}'s product carbon footprint on the ledger: ${fmt(pcf.value, 4)} kg CO₂e per kg (<button class="link" data-rec="${pcf.record}">record ${pcf.record}</button>). Records below are EVC's receipts, matched with the supplier's dispatch records.</p>`;
     $("#trace").innerHTML = `
-      <div class="step"><div class="k">1</div><div><h4>Table 2 figure</h4><p class="big">${esc(CELL_NAME[c])}: ${fmt(ch, 3)} kg CO₂e per vehicle from the ledger with GREET 2025 factors; ${fmt(ch * V, 0)} kg for the ${fmt(V)} vehicles.</p></div></div>
-      <div class="step"><div class="k">2</div><div><h4>Inputs behind it (${ins.length})</h4>
+      <div class="step"><div class="k">A</div><div><h4>Selected total</h4><p class="big">${esc(CELL_NAME[c])}: ${fmt(ch, 3)} kg CO₂e per vehicle from the ledger with GREET 2025 factors; ${fmt(ch * V, 0)} kg for the ${fmt(V)} vehicles.</p></div></div>
+      <div class="step"><div class="k">B</div><div><h4>Inputs behind it (${ins.length})</h4>
+        <p class="muted" style="font-style:italic">Select an input (row) to list the ledger records behind it in part C; the selected input is highlighted.</p>
         <div class="tblwrap"><table class="bk"><thead><tr><th>Input</th><th>Evidence</th><th class="num">Ledger, per vehicle</th>${c === "total" ? "" : `<th class="num">Factor (kg CO₂e)</th><th>Factor source</th>`}<th class="num">kg CO₂e per vehicle</th><th class="num">Share</th></tr></thead><tbody>
         ${ins.map(([k, v]) => { const f = FACT[k + "|" + c]; return `<tr class="click ${k === INPK ? "sel" : ""}" data-pick="${k}" tabindex="0"><td>${esc(INP[k].label)}${INP[k].supplierMade ? "*" : ""}</td><td>${esc(INP[k].evidence)}</td><td class="num">${fmt(INP[k].onchain, 3)} ${esc(INP[k].unit)}</td>${c === "total" ? "" : `<td class="num">${fmt(f.total, 6)}</td><td>${esc(f.source)}</td>`}<td class="num">${fmt(v, 3)}</td><td class="num">${pct(v / ch, 2)}</td></tr>`; }).join("")}
         </tbody></table></div></div></div>
-      <div class="step"><div class="k">3</div><div><h4>Records carrying ${esc(inp.label)} (${fmt(rows.length)}), flagged first, then by share</h4>
-        <p class="muted">${esc(inp.method)}.${fct ? ` Factor ${fmt(fct.total, 6)} ${esc(fct.unit)} (${esc(fct.source)}).` : ""} Allocated (kg CO₂e): the input's share of this figure for all ${fmt(V)} vehicles, spread over its records in proportion to quantity.</p>${extra}
+      <div class="step"><div class="k">C</div><div><h4>Ledger records behind ${esc(inp.label)}</h4>
+        <p class="muted">Evidence: ${esc(inp.method)}.${fct ? ` Emission factor: ${fmt(fct.total, 6)} ${esc(fct.unit)} (${esc(fct.source)}).` : ""} Allocated emissions are this input's emissions for all ${fmt(V)} vehicles, divided among its ledger records in proportion to the quantity each recorded.</p>${extra}
+        <p class="muted" style="font-style:italic">Click a record to see its details.</p>
         <div class="tblwrap" style="max-height:460px;overflow:auto"><table class="bk"><thead><tr><th class="num">Record</th><th>Reference</th><th>Device</th><th>Company</th><th class="num">Accepted</th><th class="num">Allocated (kg)</th><th>Status</th><th class="num">Block</th></tr></thead><tbody>
         ${shown.map(({ r, kg }) => `<tr class="click" ${CLICK("data-rec", r.id)}><td class="num">${r.id}</td><td class="mono">${esc(r.ref)}</td><td class="mono">${esc(r.dev)}</td><td>${esc(COMP[compOfRec(r)].name)}</td><td class="num">${qty(r, r.eff)}</td><td class="num">${fmt(kg, 2)}</td><td>${st(r.status)}</td><td class="num">${fmt(r.block)}</td></tr>`).join("")}
-        </tbody></table></div>${rows.length > shown.length ? `<p><button class="btn" id="show-all">Show all ${fmt(rows.length)} records</button></p>` : ""}</div></div>
-      <div class="step"><div class="k">4</div><div><h4>From a record to the raw readings</h4><p class="muted">Open a record to see its transaction, the device signature recovered from it, its counterpart records, any auditor's evidence, and the raw readings with their Merkle proofs.</p></div></div>`;
+        </tbody></table></div>${rows.length > shown.length ? `<p><button class="btn" id="show-all">Show all ${fmt(rows.length)} records</button></p>` : ""}</div></div>`;
     $$("#trace tr[data-pick]").forEach(tr => { tr.onclick = () => { INPK = tr.dataset.pick; SHOWALL = false; renderTrace(); }; tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tr.onclick(); } }; });
     const sa = $("#show-all"); if (sa) sa.onclick = () => { SHOWALL = true; renderTrace(); };
   }
   function drawFactors() {
-    $("#tab-factors").innerHTML = `<thead><tr><th>Table 2 cell</th><th>Input</th><th>Unit</th><th class="num">CO₂</th><th class="num">CH₄</th><th class="num">N₂O</th><th class="num">Other GHGs</th><th class="num">CO₂e</th><th>GREET source</th></tr></thead><tbody>` +
+    $("#tab-factors").innerHTML = `<thead><tr><th>Life-cycle stage</th><th>Input</th><th>Unit</th><th class="num">CO₂</th><th class="num">CH₄</th><th class="num">N₂O</th><th class="num">Other GHGs</th><th class="num">CO₂e</th><th>GREET source</th></tr></thead><tbody>` +
       Object.entries(GETS.cellInputs).filter(([c, ins]) => ins.length).map(([c, ins]) => `<tr class="grp"><td colspan="9">${esc(CELL_NAME[c])}</td></tr>` + ins.map(i => { const f = FACT[i + "|" + c];
         return `<tr class="click" data-cell="${c}" data-cellinp="${i}" tabindex="0"><td></td><td>${esc(INP[i].label)}</td><td>${esc(f.unit)}</td><td class="num">${fmt(f.CO2, 6)}</td><td class="num">${fmt(f.CH4, 6)}</td><td class="num">${fmt(f.N2O, 6)}</td><td class="num">${fmt(f.OTHER, 6)}</td><td class="num">${fmt(f.total, 6)}</td><td>${esc(f.source)}</td></tr>`; }).join("")).join("") + "</tbody>";
     $$("#tab-factors tr[data-cellinp]").forEach(tr => tr.onclick = () => { const c = tr.dataset.cell; if (GETS.stageCells.includes(c) || c.startsWith("extraction_")) selectCell(c, tr.dataset.cellinp, true); });
-    $("#factor-notes").innerHTML = `<p>Each factor is a result of the GREET 2025 Excel models divided by the quantity GREET used to produce it, read from the saved workbooks (GREET1 for fuels and electricity, GREET2 for the vehicle cycle; electric vehicle with conventional materials). Components, the Li-ion pack, the 12-V battery and the fluids carry their materials and fabrication, so steel, aluminum, glass and the suppliers' extraction electricity get no factor of their own. Lifetime tire replacements are taken out of GREET's chassis and counted in operation with the 12-V battery and fluid replacements, scaled by the ratio of the lifetime distance to GREET's (${fmt(M.lifeRatio, 4)}). Electricity is the U.S. mix at the user's site; natural gas is burned at the plant; diesel is well to wheels for a long-haul truck. For supplier-made parts the factor is scaled to the footprint the supplier declared on the ledger (Panel B of Table OA12), which here equals GREET's value.</p>`;
-    const pa = GETS.epd, pb = GETS.pcf;
-    $("#decl-ph").textContent = "";
-    $("#tab-decl").innerHTML = `<thead><tr><th>Panel A. Electricity to produce what EVC received (a check)</th><th class="num">kWh per kg</th><th class="num">kg received</th><th class="num">kWh</th><th class="num">kWh per vehicle</th></tr></thead><tbody>` +
-      pa.map(e => `<tr class="click" ${CLICK("data-rec", e.record)}><td>${esc(e.name)}</td><td class="num">${fmt(e.intensity, 4)}</td><td class="num">${fmt(e.kg, 0)}</td><td class="num">${fmt(e.kwh, 0)}</td><td class="num">${fmt(e.kwh / M.vehicles, 2)}</td></tr>`).join("") +
-      `<tr class="sum"><td>Extraction Use of Electricity</td><td></td><td class="num">${fmt(sum(pa, e => e.kg), 0)}</td><td class="num">${fmt(sum(pa, e => e.kwh), 0)}</td><td class="num">${fmt(sum(pa, e => e.kwh) / M.vehicles, 2)}</td></tr>
-      <tr class="grp"><td colspan="5">Panel B. Product carbon footprints of supplier-made parts</td></tr>` +
-      pb.map(p => `<tr class="click" ${CLICK("data-rec", p.record)}><td>${esc(p.label)}<span class="sub">${esc(COMP[p.supplier].name)}</span></td><td class="num" colspan="2">${fmt(p.value, 4)} kg CO₂e per kg</td><td colspan="2">${st(REC.get(p.record).status)}</td></tr>`).join("") + "</tbody>";
+    $("#factor-notes").innerHTML = `<p>Each factor is a result of the GREET 2025 Excel models divided by the quantity GREET used to produce it, read from the saved workbooks (GREET1 for fuels and electricity, GREET2 for the vehicle cycle; electric vehicle with conventional materials). Components, the Li-ion pack, the 12-V battery and the fluids carry their materials and fabrication, so steel, aluminum, glass and the suppliers' extraction electricity get no factor of their own. Lifetime tire replacements are taken out of GREET's chassis and counted in operation with the 12-V battery and fluid replacements, scaled by the ratio of the lifetime distance to GREET's (${fmt(M.lifeRatio, 4)}). Electricity is the U.S. mix at the user's site; natural gas is burned at the plant; diesel is well to wheels for a long-haul truck. For supplier-made parts the factor is scaled to the footprint the supplier declared on the ledger, which here equals GREET's value.</p>`;
   }
 
-  // ---------- OA.7 report
-  function drawReport() {
-    const T3 = GETS.table3, TC = GETS.table2Chain.Total, s3 = GETS.scope.scope3;
-    $("#s7-lede").textContent = `The company's own report (Table 3) gives the Scope 1 and 2 emissions of its plant (Table OA10a) and counts only the use of sold vehicles as Scope 3. The ledger confirms the sales volume from the dealer's VIN scans, rebuilds Scope 3 from the life-cycle report, and apportions what the company left out to the companies whose activity produced it.`;
-    const chip = note => !note ? "" : /^match/.test(note) ? `<span class="st ok">${esc(note)}</span>` : /use stage|of Scope 3|differs/.test(note) ? `<span class="st bad">${esc(note)}</span>` : `<span class="muted">${esc(note)}</span>`;
-    const num = v => v == null ? "–" : Number.isInteger(v) ? fmt(v) : v > 1e5 ? fmt(v, 0) : fmt(v, 3);
-    $("#tab-validation").innerHTML = `<thead><tr><th>Item</th><th class="num">Company (Table 3)</th><th class="num">Ledger</th><th>Note</th></tr></thead><tbody>` +
-      GETS.validation.map(v => `<tr><td>${esc(v.Item)}</td><td class="num">${v["Company report"] == null ? "–" : fmt(v["Company report"], Number.isInteger(v["Company report"]) ? 0 : 2)}</td><td class="num">${num(v.GETS)}</td><td>${chip(v.Note)}</td></tr>`).join("") + "</tbody>";
-    const parts = [["Raw material extraction", TC.extraction_total, "#1a1a1a"], ["Delivery", TC.delivery_total, "#8c8c8c"], ["Manufacturing, Scope 3 part", GETS.scope.scope3_manufacturing, "#7f9bb5"], ["Operation", TC.operation, "#c9c7bf"], ["End of life", TC.eol, "#1f4e79"]];
-    const W = 760, H = 170, L = 120, R = 70, iw = W - L - R, xmax = 40000, x = v => L + v / xmax * iw;
-    let acc = 0;
-    const full = parts.map(([n, v, col]) => { const s = `<rect x="${x(acc)}" y="34" width="${Math.max(0.6, x(acc + v) - x(acc))}" height="30" fill="${col}"><title>${n}: ${fmt(v, 3)} kg</title></rect>`; acc += v; return s; }).join("");
-    let ticks = "";
-    for (let v = 0; v <= xmax; v += 10000) ticks += `<line class="grid" x1="${x(v)}" x2="${x(v)}" y1="26" y2="130"/><text x="${x(v)}" y="148" text-anchor="${v === 0 ? "start" : "middle"}">${fmt(v)}</text>`;
-    $("#scope3-chart").innerHTML = svgEl(W, H, `${ticks}<text x="${L - 8}" y="54" text-anchor="end">Life-cycle report</text>${full}<text x="${x(s3) + 6}" y="54">${fmt(s3)}</text>
-      <text x="${L - 8}" y="104" text-anchor="end">Company report</text><rect x="${x(0)}" y="84" width="${x(T3.scope3_use) - x(0)}" height="30" fill="#c9c7bf"/><text x="${x(T3.scope3_use) + 6}" y="104">${fmt(T3.scope3_use)}</text>
-      <text class="lab" x="${W - R}" y="164" text-anchor="end">kg CO₂e per vehicle</text>`) +
-      `<div class="legend">${parts.map(([n, v, col]) => `<span><i style="border-top:8px solid ${col}"></i>${n} ${fmt(v, 1)}</span>`).join("")}</div>`;
-    $("#tab-apportion").innerHTML = `<thead><tr><th>Company</th><th>Inputs</th><th class="num">Extraction (kg CO₂e)</th><th class="num">Delivery (kg CO₂e)</th><th class="num">End of life (kg CO₂e)</th><th class="num">Manufacturing, Scope 3 part (kg CO₂e)</th><th class="num">Total (kg CO₂e)</th><th class="num">Share of omitted Scope 3</th></tr></thead><tbody>` +
-      GETS.apportion.map(a => `<tr><td>${esc(a.company)}</td><td>${esc(a.inputs)}</td><td class="num">${fmt(a.extraction)}</td><td class="num">${fmt(a.delivery)}</td><td class="num">${fmt(a.end_of_life)}</td><td class="num">${fmt(a.manufacturing_scope3)}</td><td class="num">${fmt(a.total_kg)}</td><td class="num">${pct(a.share_of_omitted_scope3, 2)}</td></tr>`).join("") +
-      `<tr class="sum"><td>All companies</td><td></td><td class="num">${fmt(sum(GETS.apportion, a => a.extraction))}</td><td class="num">${fmt(sum(GETS.apportion, a => a.delivery))}</td><td class="num">${fmt(sum(GETS.apportion, a => a.end_of_life))}</td><td class="num">${fmt(sum(GETS.apportion, a => a.manufacturing_scope3))}</td><td class="num">${fmt(sum(GETS.apportion, a => a.total_kg))}</td><td class="num">${pct(sum(GETS.apportion, a => a.share_of_omitted_scope3), 1)}</td></tr></tbody>`;
-    $("#app-notes").innerHTML = `<p>The omitted Scope 3 emissions are extraction, delivery and end of life, plus the Scope 3 part of manufacturing (the paint made by a paint supplier, which has no devices in the simulation, and the upstream fuels of the plant's electricity and gas, assigned to Utility U), for the ${fmt(M.sold)} vehicles sold. Each figure follows the records that carry it (Section OA.6): the Li-ion pack follows Supplier C's modules, supplier-made parts follow each supplier's deliveries and declared footprint, and the components EVC makes stay with EVC, since GREET's component factors carry their steel and aluminum. Delivery follows Car Carrier K and end of life follows Recycler Y. All figures are kg CO₂e with GREET 2025 factors.</p>`;
-  }
-
-  // ---------- OA.8 controls
-  function drawControls() {
-    $("#s8-lede").textContent = `Matching between counterparties catches most errors at entry; balances the assurance provider runs on committed readings catch what single-party flows can hide; and what remains undetectable is bounded by each control's tolerance.`;
-    $("#tab-cross").innerHTML = `<thead><tr><th>Supplier → buyer</th><th class="num">Compared</th><th class="num">Matched</th><th class="num">Mismatched</th><th class="num">Incomplete</th><th class="num">Supplier at fault</th><th class="num">Buyer at fault</th><th class="num">Exception rate</th></tr></thead><tbody>` +
-      GETS.cross.map(c => `<tr><td>${esc(c.pair.replace("->", "→"))}<span class="sub">${esc(c.flows.replace(/_/g, " ").toLowerCase())}</span></td><td class="num">${fmt(c.compared)}</td><td class="num">${fmt(c.matched)}</td><td class="num">${fmt(c.mismatched)}</td><td class="num">${fmt(c.incomplete)}</td><td class="num">${fmt(c.fault_supplier)}</td><td class="num">${fmt(c.fault_buyer)}</td><td class="num">${esc(c["exception rate"])}${c["flag for follow-up"] ? ' <span class="st bad">follow up</span>' : ""}</td></tr>`).join("") + "</tbody>";
-    steelChart();
-    const groups = [...new Set(GETS.sensitivity.map(s => s.flow))].map(f => GETS.sensitivity.filter(s => s.flow === f));
-    $("#tab-sens").innerHTML = `<thead><tr><th>Flow</th><th class="num">Systematic error</th><th class="num">Share of groups caught</th></tr></thead><tbody>` +
-      groups.map(g => g.map((s, i) => `<tr>${i === 0 ? `<td rowspan="${g.length}">${esc(s.flow)}<span class="sub">tolerance ${esc(s.tolerance)}; largest clean difference ${esc(s.largest_clean)}; ${fmt(s.false_alarms)} false alarms in ${fmt(s.clean_pairs)} clean groups</span></td>` : ""}<td class="num">${esc(s.error)}</td><td class="num">${esc(s.caught)}</td></tr>`).join("")).join("") + "</tbody>";
-    packChart();
-    $("#tab-material").innerHTML = `<thead><tr><th>Panel A. Components built against metal received</th><th class="num">Components (kg)</th><th class="num">Steel and aluminum received (kg)</th><th class="num">Yield</th></tr></thead><tbody>` +
-      GETS.material.map(m => `<tr class="${m.quarter === "2023" ? "sum" : ""}"><td>${esc(m.quarter)}<span class="sub">${esc(m.note)}</span></td><td class="num">${fmt(m.components_kg, 0)}</td><td class="num">${fmt(m.metal_received_kg, 0)}</td><td class="num">${pct(m.yield, 1)}</td></tr>`).join("") +
-      `<tr class="grp"><td colspan="4">Panel B. Module-to-pack balance</td></tr>` + GETS.balance.map(b => `<tr><td>${esc(b.Check)}</td><td class="num" colspan="3">${esc(b.Value)}</td></tr>`).join("") + "</tbody>";
-    { const svc = GETS.counts.find(c => /in service/i.test(c.Count)), chk = GETS.counts.filter(c => c !== svc), one = chk.length && chk.every(c => c.Value === chk[0].Value);
-      $("#mat-notes").innerHTML = one ? `<p>The count of ${fmt(chk[0].Value)} vehicles agrees across the pack line, the end-of-line scale, EVC's exit gate, Dealer D's scans, and the serial numbers of the motors and controllers received${svc ? `; ${fmt(svc.Value)} vehicles were in service on 31 December (connected-vehicle platform)` : ""}.</p>` : `<p>Counts: ${GETS.counts.map(c => esc(c.Count) + " " + fmt(c.Value)).join("; ")}.</p>`; }
-    $("#tab-controls").innerHTML = `<thead><tr><th>Event</th><th>Control that caught it</th><th>Backup control</th><th>What would have entered</th><th>Effect on the input</th><th>Effect on the life-cycle total, per vehicle</th></tr></thead><tbody>` +
-      GETS.controls.map(c => `<tr><td>${esc(c.Event)}</td><td>${esc(c["Control that caught it"])}</td><td>${esc(c["Backup control"])}</td><td>${esc(c["What would have entered"])}</td><td>${esc(c["Effect on the GREET input"])}</td><td>${esc(c["Effect on the life-cycle total (kg per vehicle)"])}</td></tr>`).join("") + "</tbody>";
-    $("#tab-bounds").innerHTML = `<thead><tr><th>Input</th><th>Control that bounds it</th><th class="num">Largest undetected error</th><th class="num">Effect on the life-cycle total (kg per vehicle)</th></tr></thead><tbody>` +
-      GETS.bounds.map(b => `<tr><td>${esc(b["GREET input"])}</td><td>${esc(b["Control that bounds it"])}</td><td class="num">${esc(b["Largest undetected error"])}</td><td class="num">${b["Effect on the life-cycle total (kg per vehicle)"] == null ? "not bounded" : fmt(b["Effect on the life-cycle total (kg per vehicle)"], 2)}</td></tr>`).join("") + "</tbody>";
-    $("#tab-mech").innerHTML = `<thead><tr><th>Control</th><th>What it guarantees</th><th>Needs a ledger shared by the counterparties?</th></tr></thead><tbody>` +
-      GETS.mechanisms.map(m => `<tr><td>${esc(m.Control)}</td><td>${esc(m["What it guarantees"])}</td><td>${esc(m["Needs a ledger shared by the counterparties?"])}</td></tr>`).join("") + "</tbody>";
-    const lim = [
-      "The reconciliation is circular by design: quantities were generated backward from Appendix B (and GREET's assembly energy), so agreement shows that the pipeline carries the inputs through intact, not that the inputs are right.",
-      `The emission factors are averages for the United States; a company report would use its suppliers' and grid's own data where it has them.`,
-      "Use and end of life combine intensities measured in 2023 with projected activity (lifetime distance; vehicle mass at end of life). The lifetime distance is an assumption, committed on the ledger but not measured.",
-      "The battery row is a rated capacity in kWh (77.41 kWh, GREET Car D108), a specification that the pack tester reports per pack and that carries no emission factor; it is not a mass. Delivery fuel, hub electricity and extraction electricity are company assumptions with no GREET counterpart, and the daily distance in the 2023 data is a simulation parameter; none of them enters GREET's vehicle cycle. GREET is not run on the ledger data: its factors are read from the saved workbooks and multiplied by the quantities.",
-      "Anvil is a single local node. It exercises the contract's logic, not consensus or network access control; the read permissions of the permissioned design in Section 3.2 would need a permissioned EVM client such as Hyperledger Besu.",
-      "Scale and meter errors are drawn within certified-instrument tolerances in one seeded run; the sensitivity and bounds exhibits come from that run, not from repeated simulation.",
-      "Matching cannot detect both parties understating the same shipment; physical spot checks or a third party are needed. Flows with one party (EVC's production lines, the carrier's fuel) rely on balances, and fuel has none.",
-      "Device keys are assumed to sit in tamper-resistant hardware, and devices are assumed to be inspected before they are registered. Signatures, registration and on-chain records cannot show that a reading matches the physical event: a legitimately faulty or physically tampered device, or two counterparties agreeing on a false figure, still needs inspection or other evidence.",
-      "The split of Table 2 into Scope 1, 2 and 3 follows the GHG Protocol boundary of the simulated company (Table OA10a). It is location-based for Scope 2, applies GREET's transmission loss factor to the generation column as a whole, and treats parts that EVC makes as purchased because GREET's component factors do not separate fabrication.",
-      "One simulated run, GREET average emission factors, and no field deployment. The lifetime distance (173,151 miles) is GREET's, committed on the ledger as an assumption; the 2023 distances and energy are generated by the simulation, not measured."];
-    $("#limits").innerHTML = lim.map(l => `<li>${esc(l)}</li>`).join("");
-  }
-  function steelChart() {
-    const evc = GETS.records.filter(r => r.dev === "EVC/TS-01").sort((a, b) => a.pe - b.pe);
-    const pts = evc.map(r => ({ r, d: diffPct(r), mill: r.cp === "MILL_A" ? "A" : "B" }));
-    const W = 760, H = 280, L = 52, R = 16, T = 14, B = 32, iw = W - L - R, ih = H - T - B, lo = -1.5, hi = 1.5, tol = tolOf("STEEL");
-    const t0 = Date.UTC(2023, 0, 1) / 1000, t1 = Date.UTC(2024, 0, 1) / 1000;
-    const x = t => L + (t - t0) / (t1 - t0) * iw, y = v => T + ih - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * ih;
-    let g = `<rect x="${L}" y="${y(tol)}" width="${iw}" height="${y(-tol) - y(tol)}" fill="#efeee8"/>`;
-    [-1.5, -1, -0.5, 0, 0.5, 1, 1.5].forEach(v => g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v > 0 ? "+" : ""}${v}%</text>`);
-    MON.forEach((m, i) => g += `<text x="${x(Date.UTC(2023, i, 1) / 1000)}" y="${H - 12}">${m}</text>`);
-    const dots = pts.map(p => {
-      const off = p.d < lo, col = p.r.status & 16 ? "#8b1e1e" : "#1a1a1a";
-      const shape = p.mill === "A" ? `<circle cx="${x(p.r.pe)}" cy="${y(p.d)}" r="4" fill="${col}"/>` : `<rect x="${x(p.r.pe) - 4}" y="${y(p.d) - 4}" width="8" height="8" fill="none" stroke="${col}" stroke-width="1.4"/>`;
-      return `<g ${CLICK("data-rec", p.r.id)} style="cursor:pointer"><title>${p.r.ref}: ${p.d.toFixed(2)}%</title>${shape}${off ? `<text x="${x(p.r.pe) + 8}" y="${y(p.d) - 6}" style="fill:#8b1e1e">${p.r.ref.slice(4)}: ${fmt(p.d, 1)}%, off scale</text>` : ""}</g>`;
-    }).join("");
-    $("#steel-chart").innerHTML = svgEl(W, H, `${g}${dots}<line class="axis" x1="${L}" x2="${L}" y1="${T}" y2="${T + ih}"/>`) +
-      `<div class="legend"><span>● Mill A truck</span><span>□ Mill B truck</span><span style="color:#8b1e1e">red: mismatch</span><span>shaded: ±${fmt(tol, 1)}% tolerance</span></div><p class="notes">EVC's receipt minus the mill's dispatch weight, as a share of the larger. Select a point to open the truck's record.</p>`;
-  }
-  function packChart() {
-    const ms = GETS.monthly, W = 760, H = 250, L = 52, R = 16, T = 16, B = 32, iw = W - L - R, ih = H - T - B;
-    const base = sum(ms.filter(m => m.month <= "2023-08"), m => m.enclosure * m.packs) / sum(ms.filter(m => m.month <= "2023-08"), m => m.packs);
-    const ev = ms.map(m => m.enclosure).concat([base - 1, base + 1]), lo = Math.floor((Math.min(...ev) - 5) / 10) * 10, hi = Math.ceil((Math.max(...ev) + 5) / 10) * 10, x = i => L + (i + 0.5) / ms.length * iw, y = v => T + ih - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * ih;
-    let g = `<rect x="${L}" y="${y(base + 1)}" width="${iw}" height="${y(base - 1) - y(base + 1)}" fill="#efeee8"/>`;
-    for (let v = lo; v <= hi; v += 10) g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
-    g += `<path d="${ms.map((m, i) => `${i ? "L" : "M"}${x(i)},${y(m.enclosure)}`).join(" ")}" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>`;
-    ms.forEach((m, i) => { g += `<circle cx="${x(i)}" cy="${y(m.enclosure)}" r="4.5" fill="${m.outside_band ? "#8b1e1e" : "#1a1a1a"}"><title>${m.month}: ${fmt(m.enclosure, 2)} kg per pack, ${m.packs} packs</title></circle><text x="${x(i)}" y="${H - 12}" text-anchor="middle">${MON[Number(m.month.slice(5)) - 1]}</text>`;
-      if (m.outside_band) g += `<text x="${x(i) + 9}" y="${y(m.enclosure) + 4}" style="fill:#8b1e1e">${fmt(m.enclosure, 1)}</text>`; });
-    $("#pack-chart").innerHTML = svgEl(W, H, `${g}<text class="lab" x="${L}" y="11">kg per pack</text><line class="axis" x1="${L}" x2="${W - R}" y1="${y(lo)}" y2="${y(lo)}"/>`) +
-      `<p class="notes">Pack-line mass minus the Supplier C pallets inside the pack; shaded: ±1 kg around the January–August mean (${fmt(base, 1)} kg). The module and enclosure masses are a simulation assumption built on GREET's material list for the pack (Section OA.1). Months outside the band are marked in red (September): the pack-line load cell read 3% low from 1 September until it was recalibrated on 4 October. No contract rule fired on those uploads; the auditor flagged and corrected them from this balance. The red point is the September mean, 106.4 kg, about 12 kg below the band. The figure shows a bias that every contract rule missed and that a balance across stages exposed.</p>`;
-  }
-
-  // ---------- OA.9 Sepolia
+  // ---------- OA.7 Sepolia
   function drawSepolia() {
     const S = GETS.sepolia; if (!S) return;
     $("#s9").hidden = false; $("#toc-s9").hidden = false;
     const ES = S.explorer || "https://sepolia.etherscan.io";
     const a = (base, kind, v, text) => `<a href="${base}/${kind}/${v}" target="_blank" rel="noopener">${text}</a>`;
-    $("#s9-lede").innerHTML = `The same contract was deployed on ${esc(S.deployed.slice(0, 10))} to Sepolia at <span class="mono">${esc(S.contract)}</span> (${a(ES, "address", S.contract, "Etherscan")}) and a representative set of the rules was exercised with data from the simulation, so that any reader can inspect the records. Block times there are real, and two waiting periods were shortened so that every rule could be shown in one session. Only these transactions are public. The year's 5,934 transactions (Table OA9) run on a local chain with a different contract address, so Etherscan shows the rules at work but not the year's records.`;
+    $("#s9-lede").innerHTML = `The same contract was deployed on ${esc(S.deployed.slice(0, 10))} to Sepolia at <span class="mono">${esc(S.contract)}</span> (${a(ES, "address", S.contract, "Etherscan")}) and a representative set of the rules was exercised with data from the simulation. Only these transactions are public. The year's 5,934 transactions (Table OA8) run on a local chain with a different contract address, so Etherscan shows the rules at work but not the year's records.`;
     const ROLE = { OPERATOR: "Operator", EVC: "EV Company (EVC)", MILL_B: "Steel Mill B", AUDITOR: "Assurance provider", OUTSIDER: "Unregistered account" };
     const out = s => s.reason ? `<span class="st bad">rejected: ${esc(s.reason.replace(/_/g, " ").toLowerCase())}</span>` : !s.events || !s.events.length ? `<span class="st">${/^Deploy/.test(s.label) ? "contract created" : "transfer"}</span>` : s.events.map(e => `<span class="st">${esc(e.replace(/([A-Z])/g, " $1").trim().toLowerCase())}</span>`).join('<span class="sep"> · </span>');
     $("#tab-sep").innerHTML = `<thead><tr><th class="num">Step</th><th>Action</th><th>Sender</th><th>Outcome</th><th class="num">Block</th><th>Public record</th></tr></thead><tbody>` +
       S.steps.map((s, i) => `<tr><td class="num">${i + 1}</td><td>${esc(s.label)}</td><td>${esc(ROLE[s.role] || s.role)}</td><td>${out(s)}</td><td class="num">${fmt(s.block)}</td><td>${a(ES, "tx", s.tx, "Etherscan")}</td></tr>`).join("") + "</tbody>";
-    $("#sep-notes").innerHTML = `<p>Device keys on Sepolia are the simulation's, so the device addresses there match those in Table OA3. The contract's source code is verified on Etherscan, so its page shows the contract's functions and decodes its events; the outcomes above are read from the contract's interface. Each link in the last column opens the transaction on Etherscan (https://sepolia.etherscan.io/tx/ followed by the transaction hash).</p>`;
+    $("#sep-notes").innerHTML = `<p>Device keys on Sepolia are the simulation's, so the device addresses there match those in Table OA2. The contract's source code is verified on Etherscan, so its page shows the contract's functions and decodes its events; the outcomes above are read from the contract's interface. Each link in the last column opens the transaction on Etherscan (https://sepolia.etherscan.io/tx/ followed by the transaction hash). Etherscan reports the rejected uploads in rows 20–23 as successful because the contract records a rejection as an event; the reason appears under the transaction's Logs tab.</p>`;
   }
 
   // ---------- data availability
@@ -1231,14 +1119,14 @@ const GETS = /*__GETS_DATA__*/null;
     <div class="tblwrap"><table class="bk"><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody>
     <tr><td>Simulation notebook</td><td>Reads the GREET 2025 factors, generates the readings, runs the year on a local chain, verifies every commitment and signature, computes the life-cycle report and writes the outputs; deterministic.</td></tr>
     <tr><td>Smart contract</td><td>GETSLedger (Solidity 0.8.24) and its Foundry test suite.</td></tr>
-    <tr><td>Ledger data (JSON)</td><td>Every transaction with decoded input, recovered signer and events; every record with its raw readings; all exhibits.</td></tr>
+    <tr><td>Ledger data (JSON)</td><td>Every transaction with details, and every record with its raw readings.</td></tr>
     <tr><td>Exhibits (spreadsheet)</td><td>The exhibits of this appendix as spreadsheets, including the factor table.</td></tr>
     <tr><td>Factor table (CSV)</td><td>Every factor with the GREET sheet and cells it comes from.</td></tr>
     <tr><td>This appendix</td><td>Web version (works offline and verifies Merkle proofs in the browser) and Word version.</td></tr></tbody></table></div>
     <p class="notes">The GREET 2025 models (R&amp;D GREET1 and GREET2, Rev1) are published by Argonne National Laboratory.</p>`;
 
   // ---------- render + routing
-  drawOverview(); drawInventory(); drawDevices(); drawContract(); drawLedger(); drawTable2(); drawReport(); drawControls(); drawSepolia();
+  drawOverview(); drawInventory(); drawDevices(); drawContract(); drawLedger(); drawTable2(); drawSepolia();
 
   (function () {
     const links = $$("nav.toc li:not([hidden]) a"), secs = links.map(a => a.getAttribute("href").slice(1));
@@ -1276,8 +1164,35 @@ const GETS = /*__GETS_DATA__*/null;
   const g = GETS, fmt = n => Number(n).toLocaleString("en-US");
   const lede = document.getElementById("s1-lede"), p2 = document.getElementById("s1-p2");
   if (!lede || !p2) return;
-  lede.textContent = `This appendix documents the simulated year behind Section 4 of the paper: the EV Company (EVC) builds and delivers ${fmt(g.meta.vehicles)} vehicles in 2023, with ${fmt(new Set(g.devices.map(d => d.owner)).size)} companies, an assurance provider and ${fmt(g.meta.devices)} registered devices. Every input of the life-cycle assessment is measured by a registered device at EVC or one of its counterparties, checked by a smart contract before it is recorded, and read back from the ledger; Table 2 is then computed forward from the ledger with GREET 2025 emission factors, which gives ${fmt(Math.round(g.table2Chain.Total.total))} kg CO₂e per vehicle. The full year runs on a local chain (Section OA.5); a ${fmt(g.sepolia.steps.length)}-transaction showcase of the rules runs on Ethereum's Sepolia test network (Section OA.9).`;
+  lede.textContent = `This appendix documents the simulated year behind the demonstration. The EV Company (EVC) builds and delivers ${fmt(g.meta.vehicles)} vehicles in 2023. The value chain has ${fmt(new Set(g.devices.map(d => d.owner)).size)} companies, an assurance provider and ${fmt(g.meta.devices)} registered devices. Every input of the life-cycle assessment is measured by a registered device at EVC or one of its counterparties, checked by a smart contract before it is recorded on the ledger. The life-cycle emissions are then computed forward from the ledger with GREET 2025 emission factors (Table OA9). We run the full year on a local chain (Section OA.5) and a ${fmt(g.sepolia.steps.length)}-transaction showcase of the rules on Ethereum's Sepolia test network (Section OA.7).`;
   p2.textContent = ""; p2.hidden = true;
+})();
+</script>
+<script>
+(function () {
+  const nav = document.querySelector("nav.toc"), idx = document.querySelector("aside.xidx");
+  if (!nav || !idx) return;
+  const links = [...idx.querySelectorAll("a[data-x]")];
+  links.forEach(a => {
+    const ex = document.getElementById(a.dataset.x), cap = ex && ex.querySelector(".cap");
+    if (cap) a.title = cap.textContent.trim();
+    const s = ex && ex.closest("main > section");
+    if (s && !s.hidden) a.parentElement.hidden = false;
+  });
+  const setH = () => document.documentElement.style.setProperty("--navh", nav.offsetHeight + "px");
+  setH(); window.addEventListener("resize", setH);
+  if (window.matchMedia("(max-width: 900px)").matches) idx.querySelectorAll("details").forEach(d => d.open = false);
+  function mark() {
+    const page = document.querySelector("main > section.on-page"), h = location.hash.slice(1);
+    links.forEach(a => {
+      const ex = document.getElementById(a.dataset.x);
+      a.classList.toggle("here", !!(page && ex && page.contains(ex)));
+      a.classList.toggle("on", a.dataset.x === h);
+    });
+  }
+  new MutationObserver(mark).observe(document.querySelector("main"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("hashchange", mark);
+  mark();
 })();
 </script>
 </body>

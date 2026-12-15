@@ -19,9 +19,9 @@ Code, smart contract and data behind the online appendix of the GETS (Greenhouse
 ## Running it
 
 1. `pip install -r requirements.txt` (tested with Python 3.13) and install Foundry (`curl -L https://foundry.paradigm.xyz | bash && foundryup`).
-2. Download the GREET 2025 models from Argonne National Laboratory (R&D GREET1 and GREET2, Rev1) and place them in the project folder under the file names the notebook expects. They are not redistributed here.
-3. Run `GETS_simulation.ipynb` from top to bottom.
-4. For the contract tests: `cd contracts && forge install foundry-rs/forge-std --no-git && forge test`.
+2. Download the GREET 2025 Rev1 models from Argonne National Laboratory (R&D GREET1 and GREET2) and place them in the project folder as `R&D_GREET1_2025_Rev1_defaultUSmix.xlsm` and `R&D_GREET2_2025_Rev1_EV300_NMC811_20261109.xlsm`. GREET1 is used with the default U.S. mix. The GREET2 workbook is Argonne's 300-mile electric vehicle with the cathode changed to NMC811, then recalculated and saved in Excel (target year 2025, AR6 GWP100). The workbooks are not redistributed here; `output/GREET_factors.csv` lists every factor and the cells it comes from.
+3. Run `GETS_simulation.ipynb` from top to bottom. The last section (figure screenshots) is optional and needs Google Chrome.
+4. For the contract tests: `cd contracts && forge install foundry-rs/forge-std@v1.17.0 --no-git && forge test`.
 5. `GETS_sepolia_deploy.ipynb` reads `RPC_URL` and `ETHERSCAN_API_KEY` from the environment (or `~/.gets_sepolia.env`). No keys are stored in this repository; the device keys in the data are the simulation's own.
 
 ## Deployed contract
