@@ -1,0 +1,41 @@
+{
+  "title": "Code, Smart Contract and Data for: Advancing Greenhouse Gas Reporting with Blockchain and Life Cycle Assessment",
+  "upload_type": "software",
+  "description": "Code, smart contract and data behind the online appendix of \"Advancing Greenhouse Gas Reporting with Blockchain and Life Cycle Assessment\". It covers the GETS (Greenhouse gas Emissions Tracking System) demonstration: a simulated year (2023) of a 16-company electric-vehicle value chain whose registered devices report to a permissioned ledger, and the life-cycle assessment built from the accepted records.",
+  "creators": [
+    {
+      "name": "Jiang, Lanxin",
+      "affiliation": "Stony Brook University, SUNY"
+    },
+    {
+      "name": "Gu, Yu",
+      "affiliation": "Southwestern University of Finance and Economics"
+    },
+    {
+      "name": "Yu, Wenjun",
+      "affiliation": "PricewaterhouseCoopers Digital & Data Center (Chengdu) Co. Ltd."
+    },
+    {
+      "name": "Dai, Jun",
+      "affiliation": "Michigan Technological University"
+    }
+  ],
+  "access_right": "open",
+  "license": "mit",
+  "version": "1.0.0",
+  "keywords": [
+    "climate-related disclosure",
+    "Scope 3 emissions",
+    "life cycle assessment",
+    "blockchain",
+    "smart contract",
+    "design science research"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24408136",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ]
+}
